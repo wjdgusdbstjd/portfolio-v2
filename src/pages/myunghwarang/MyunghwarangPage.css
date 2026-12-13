@@ -1,0 +1,64 @@
+/* ==============================
+   PAGE
+============================== */
+
+.myunghwarang-page {
+  width: 100%;
+  background: #ffffff;
+
+  font-family: "Pretendard", sans-serif;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.myunghwarang-header {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 32px 3vw;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.5),
+    rgba(0, 0, 0, 0)
+  );
+
+  z-index: 1000;
+}
+
+.myunghwarang-header a {
+  color: #ffffff;
+
+  font-family: "Pretendard", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition: opacity 0.3s ease;
+}
+
+.myunghwarang-header a:hover {
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .myunghwarang-header {
+    padding: 24px 5vw;
+  }
+
+  .myunghwarang-header a {
+    font-size: 12px;
+  }
+}

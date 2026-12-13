@@ -1,0 +1,512 @@
+/* ==============================
+   CLOSING SECTION
+============================== */
+
+.hcl-section {
+  box-sizing: border-box;
+
+  width: 100%;
+  padding: 5vw 5vw 4vw;
+
+  background: #ffffff;
+  color: #171717;
+
+  font-family: "Pretendard", sans-serif;
+}
+
+.hcl-section * {
+  box-sizing: border-box;
+}
+
+/* ==============================
+   SECTION LABEL
+============================== */
+
+.hcl-section-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* ==============================
+   FINAL VISUAL
+============================== */
+
+.hcl-visual {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  width: 100%;
+
+  min-height: clamp(480px, 43vw, 850px);
+
+  margin-top: 4vw;
+  padding: 2.5vw;
+
+  overflow: hidden;
+
+  background: #171717;
+  color: #ffffff;
+}
+
+/* ==============================
+   TOP / BOTTOM LABEL
+============================== */
+
+.hcl-visual-top,
+.hcl-visual-bottom {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  letter-spacing: 0.06em;
+}
+
+.hcl-visual-bottom {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ==============================
+   CENTER
+============================== */
+
+.hcl-visual-center {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4vw 0;
+}
+
+.hcl-title {
+  margin: 0;
+
+  text-align: center;
+
+  font-size: clamp(38px, 7.7vw, 150px);
+  font-weight: 500;
+
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.hcl-title-line {
+  display: block;
+
+  overflow: hidden;
+
+  padding: 0.05em 0.15em 0.15em;
+}
+
+.hcl-title-line > span {
+  display: block;
+}
+
+/* ==============================
+   FADING TYPOGRAPHY
+============================== */
+
+.hcl-fading-word {
+  display: inline-block;
+
+  padding-right: 0.04em;
+
+  animation: hcl-fade-word
+    7s ease-in-out infinite;
+
+  animation-play-state: paused;
+}
+
+.hcl-visual.is-playing
+.hcl-fading-word {
+  animation-play-state: running;
+}
+
+@keyframes hcl-fade-word {
+
+  0%,
+  15%,
+  100% {
+    opacity: 1;
+
+    filter: blur(0);
+  }
+
+  40%,
+  55% {
+    opacity: 0;
+
+    filter: blur(12px);
+  }
+
+  80% {
+    opacity: 1;
+
+    filter: blur(0);
+  }
+
+}
+
+/* ==============================
+   WEBSITE LINK
+============================== */
+
+.hcl-website-link {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: clamp(95px, 8vw, 150px);
+  aspect-ratio: 1 / 1;
+
+  margin-top: 3.5vw;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+
+  color: #ffffff;
+
+  background: transparent;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.5s ease,
+    background 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.hcl-website-link:hover,
+.hcl-website-link:focus-visible {
+  transform: scale(1.12);
+
+  background: #ffffff;
+  color: #171717;
+
+  border-color: #ffffff;
+}
+
+.hcl-link-arrow {
+  font-size: clamp(28px, 2.8vw, 50px);
+
+  font-weight: 400;
+  line-height: 1;
+
+  transition: transform 0.4s ease;
+}
+
+.hcl-website-link:hover
+.hcl-link-arrow {
+  transform: translate(3px, -3px);
+}
+
+.hcl-link-text {
+  font-size: clamp(11px, 0.85vw, 15px);
+
+  font-weight: 500;
+
+  white-space: nowrap;
+}
+
+/* ==============================
+   PROJECT SUMMARY
+============================== */
+
+.hcl-summary {
+  display: grid;
+
+  grid-template-columns: 1.2fr 1fr;
+
+  align-items: center;
+
+  gap: 6vw;
+
+  margin-top: 7vw;
+  margin-bottom: 5vw;
+}
+
+.hcl-summary h3 {
+  margin: 0;
+
+  font-size: clamp(35px, 5vw, 95px);
+  font-weight: 500;
+
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+}
+
+.hcl-summary p {
+  max-width: 550px;
+
+  margin: 0;
+
+  color: #777777;
+
+  font-size: clamp(14px, 1.1vw, 19px);
+  line-height: 1.7;
+
+  word-break: keep-all;
+}
+
+/* ==============================
+   PROJECT INFORMATION
+============================== */
+
+.hcl-project-info {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 4vw;
+
+  padding-top: 30px;
+
+  border-top: 1px solid #dddddd;
+}
+
+.hcl-info-item > span {
+  display: block;
+
+  margin-bottom: 20px;
+
+  color: #777777;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  letter-spacing: 0.06em;
+}
+
+.hcl-info-item p {
+  margin: 0 0 8px;
+
+  font-size: clamp(15px, 1.3vw, 24px);
+  font-weight: 400;
+
+  line-height: 1.5;
+}
+
+/* ==============================
+   NEXT PROJECT
+============================== */
+
+.hcl-next-project {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  width: calc(100% + 10vw);
+
+  margin-top: 6vw;
+  margin-left: -5vw;
+  margin-right: -5vw;
+  margin-bottom: -4vw;
+
+  padding: 3vw 5vw;
+
+  border: none;
+
+  background: #7560b5;
+  color: #ffffff;
+
+  text-decoration: none;
+
+  transition: background 0.4s ease;
+}
+
+.hcl-next-project:hover {
+  background: #6953a7;
+}
+
+.hcl-next-content {
+  min-width: 0;
+}
+.hcl-next-content > span {
+  display: block;
+
+  margin-bottom: 15px;
+
+  color: rgba(255, 255, 255, 0.7);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  letter-spacing: 0.06em;
+}
+
+.hcl-next-content p {
+  margin: 12px 0 0;
+
+  color: rgba(255, 255, 255, 0.8);
+
+  font-size: clamp(12px, 1vw, 17px);
+}
+
+.hcl-next-arrow {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: clamp(55px, 5vw, 95px);
+  aspect-ratio: 1 / 1;
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+
+  background: transparent;
+  color: #ffffff;
+
+  font-size: clamp(25px, 2.5vw, 48px);
+  line-height: 1;
+
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease,
+    color 0.4s ease;
+}
+
+.hcl-next-project:hover
+.hcl-next-arrow {
+  transform: rotate(10deg);
+
+  background: #ffffff;
+  color: #7560b5;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+  .hcl-section {
+    padding: 40px 5vw;
+  }
+
+  .hcl-section-label {
+    font-size: 10px;
+  }
+
+  .hcl-visual {
+    min-height: 440px;
+
+    margin-top: 35px;
+    padding: 20px;
+  }
+
+  .hcl-visual-top,
+  .hcl-visual-bottom {
+    font-size: 9px;
+  }
+
+  .hcl-title {
+    font-size: clamp(32px, 8.5vw, 65px);
+  }
+
+  .hcl-website-link {
+    margin-top: 35px;
+  }
+
+  .hcl-summary {
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+
+    margin-top: 55px;
+    margin-bottom: 40px;
+  }
+
+  .hcl-project-info {
+    gap: 24px;
+  }
+
+  .hcl-next-project {
+  margin-top: 50px;
+  margin-bottom: -40px;
+
+  padding: 30px 5vw;
+}
+
+}
+
+@media (max-width: 480px) {
+
+  .hcl-project-info {
+    grid-template-columns: 1fr;
+
+    gap: 28px;
+  }
+
+  .hcl-info-item > span {
+    margin-bottom: 10px;
+  }
+
+  .hcl-next-project {
+    gap: 15px;
+  }
+
+  .hcl-next-content h3 {
+    font-size: clamp(23px, 6vw, 32px);
+  }
+
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hcl-title-line > span,
+  .hcl-website-link,
+  .hcl-summary > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hcl-fading-word {
+    animation: none !important;
+
+    opacity: 1;
+    filter: none;
+  }
+
+  .hcl-website-link,
+  .hcl-link-arrow,
+  .hcl-next-arrow {
+    transition: none !important;
+  }
+
+}

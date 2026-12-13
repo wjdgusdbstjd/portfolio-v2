@@ -1,0 +1,308 @@
+/* ==============================
+   BRAND WEB KEY APPROACH
+============================== */
+
+.nba-section {
+  width: 100%;
+
+  margin-top: 8vw;
+}
+
+.nba-section-title {
+  margin: 0 0 3vw;
+
+  color: #c8e35f;
+
+  font-size: clamp(14px, 1.1vw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ==============================
+   GRID
+============================== */
+
+.nba-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 4vw;
+}
+
+.nba-item {
+  min-width: 0;
+}
+
+/* ==============================
+   GRAPHIC AREA
+============================== */
+
+.nba-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  aspect-ratio: 16 / 10;
+
+  margin-bottom: 2vw;
+}
+
+.nba-visual svg {
+  display: block;
+
+  width: 70%;
+  max-width: 300px;
+
+  height: auto;
+  overflow: visible;
+}
+
+/* ==============================
+   DESCRIPTION
+============================== */
+
+.nba-description {
+  padding-top: 1.5vw;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.nba-description h4 {
+  margin: 0 0 0.8vw;
+
+  color: #ffffff;
+
+  font-size: clamp(18px, 1.65vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.nba-description p {
+  margin: 0;
+
+  color: #b5b5c5;
+
+  font-size: clamp(13px, 0.95vw, 17px);
+  line-height: 1.8;
+
+  word-break: keep-all;
+}
+
+/* ==============================
+   01. CONTENT ARCHITECTURE
+============================== */
+
+.nba-architecture-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+
+  animation: nbaDrawLine 6s ease-in-out infinite;
+}
+
+.nba-child {
+  animation: nbaActivateChild 6s ease-in-out infinite;
+
+  animation-delay: calc(var(--index) * 0.15s);
+}
+
+@keyframes nbaDrawLine {
+  0%,
+  10% {
+    stroke-dashoffset: 1;
+  }
+
+  45%,
+  85% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes nbaActivateChild {
+  0%,
+  30% {
+    fill-opacity: 0.08;
+  }
+
+  50%,
+  85% {
+    fill-opacity: 1;
+  }
+
+  100% {
+    fill-opacity: 0.08;
+  }
+}
+
+/* ==============================
+   02. SEAMLESS NAVIGATION
+============================== */
+
+.nba-window {
+  animation: nbaWindowMove 5s ease-in-out infinite;
+}
+
+.nba-window-0 {
+  --move-x: 10px;
+  --move-y: 5px;
+}
+
+.nba-window-1 {
+  --move-x: 45px;
+  --move-y: 40px;
+}
+
+.nba-window-2 {
+  --move-x: 80px;
+  --move-y: 75px;
+}
+
+@keyframes nbaWindowMove {
+  0%,
+  100% {
+    transform: translate(45px, 40px);
+  }
+
+  35%,
+  80% {
+    transform: translate(
+      var(--move-x),
+      var(--move-y)
+    );
+  }
+}
+
+/* ==============================
+   03. IMMERSIVE INTERACTION
+============================== */
+
+.nba-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: nbaRipple 3.5s ease-in-out infinite;
+
+  animation-delay: calc(var(--index) * 0.22s);
+}
+
+.nba-ripple-center {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: nbaPulse 3.5s ease-in-out infinite;
+}
+
+@keyframes nbaRipple {
+  0%,
+  100% {
+    transform: scale(0.88);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes nbaPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+/* ==============================
+   VIEWPORT CONTROL
+============================== */
+
+.nba-section svg * {
+  animation-play-state: paused;
+}
+
+.nba-section.is-visible svg * {
+  animation-play-state: running;
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1024px) {
+  .nba-grid {
+    gap: 24px;
+  }
+
+  .nba-description {
+    padding-top: 16px;
+  }
+
+  .nba-visual svg {
+    width: 85%;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+  .nba-section {
+    margin-top: 64px;
+  }
+
+  .nba-section-title {
+    margin-bottom: 24px;
+  }
+
+  .nba-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .nba-visual {
+    aspect-ratio: 2 / 1;
+    margin-bottom: 20px;
+  }
+
+  .nba-visual svg {
+    width: 55%;
+    max-width: 200px;
+  }
+
+  .nba-description h4 {
+    margin-bottom: 10px;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .nba-section svg * {
+    animation: none !important;
+  }
+
+  .nba-architecture-line {
+    stroke-dashoffset: 0;
+  }
+
+  .nba-window {
+    transform: translate(
+      var(--move-x),
+      var(--move-y)
+    );
+  }
+
+  .nba-child {
+    fill-opacity: 1;
+  }
+}

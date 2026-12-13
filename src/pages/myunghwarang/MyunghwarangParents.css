@@ -1,0 +1,319 @@
+.mhp-section {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5vw 6vw 9vw;
+  background: #ffffff;
+  color: #191919;
+  font-family: "Pretendard", sans-serif;
+}
+
+/* SECTION LABEL */
+
+.mhp-section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: #888888;
+}
+
+.mhp-section-label span:first-child {
+  color: #8f55fa;
+}
+
+/* INTRO */
+
+.mhp-intro {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 6vw;
+
+  padding: 5vw 0 6vw;
+}
+
+.mhp-intro h2 {
+  margin: 0;
+
+  font-family: "Paperlogy", sans-serif;
+  font-size: clamp(32px, 3.8vw, 76px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.055em;
+
+  word-break: keep-all;
+}
+
+.mhp-intro h2 em {
+  color: #8f55fa;
+  font-style: normal;
+}
+
+.mhp-intro p {
+  margin: 0;
+
+  font-size: clamp(14px, 1.05vw, 20px);
+  line-height: 1.8;
+  color: #777777;
+
+  word-break: keep-all;
+}
+
+/* SHOWCASE */
+
+.mhp-showcase {
+  width: 100%;
+}
+
+/* TABLET */
+
+.mhp-tablet {
+  position: relative;
+
+  box-sizing: border-box;
+  width: 57%;
+  margin: 0 auto;
+
+  padding: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #333333,
+    #111111 35%,
+    #202020
+  );
+
+  border: 2px solid #444444;
+  border-radius: 30px;
+
+  box-shadow:
+    0 30px 65px rgba(0, 0, 0, 0.13),
+    0 8px 18px rgba(0, 0, 0, 0.06);
+}
+
+.mhp-camera {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+  background: #35434e;
+
+  transform: translateX(-50%);
+}
+
+/* TABLET SCREEN */
+
+.mhp-screen {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 1.54 / 1;
+
+  overflow: hidden;
+  border-radius: 17px;
+
+  background: #ffffff;
+}
+
+.mhp-screen img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  opacity: 0;
+  transform: scale(1.025);
+
+  transition:
+    opacity 0.65s ease,
+    transform 0.9s ease;
+}
+
+.mhp-screen img.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* BOTTOM CONTROLS */
+
+.mhp-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3vw;
+
+  width: 90%;
+  margin: 2.5vw auto 0;
+}
+
+.mhp-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: 100%;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  font-family: inherit;
+  text-align: left;
+
+  opacity: 0.48;
+  cursor: pointer;
+
+  transition: opacity 0.4s ease;
+}
+
+.mhp-control.active,
+.mhp-control:hover {
+  opacity: 1;
+}
+
+.mhp-control:focus-visible {
+  outline: 2px solid #8f55fa;
+  outline-offset: 8px;
+}
+
+/* PROGRESS LINE */
+
+.mhp-progress {
+  position: relative;
+
+  width: 100%;
+  height: 2px;
+
+  margin-bottom: 18px;
+
+  background: #e2e2e2;
+  overflow: hidden;
+}
+
+.mhp-progress-fill {
+  position: absolute;
+  inset: 0;
+
+  background: #8f55fa;
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  animation: mhpProgress 5s linear forwards;
+}
+
+@keyframes mhpProgress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* TEXT */
+
+.mhp-keyword {
+  font-size: clamp(11px, 0.85vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  color: #999999;
+
+  transition: color 0.4s ease;
+}
+
+.mhp-control.active .mhp-keyword {
+  color: #8f55fa;
+}
+
+.mhp-control h3 {
+  margin: 18px 0 16px;
+
+  font-family: "Paperlogy", sans-serif;
+  font-size: clamp(21px, 1.8vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+
+  color: #191919;
+}
+
+.mhp-control p {
+  margin: 0;
+
+  font-size: clamp(13px, 1vw, 18px);
+  line-height: 1.75;
+  color: #777777;
+
+  word-break: keep-all;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .mhp-section {
+    padding: 60px 6vw 80px;
+  }
+
+  .mhp-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 40px 0;
+  }
+
+  .mhp-tablet {
+    width: 100%;
+    padding: 7px;
+    border-radius: 16px;
+  }
+
+  .mhp-screen {
+    border-radius: 9px;
+  }
+
+  .mhp-camera {
+    top: 2px;
+    width: 3px;
+    height: 3px;
+  }
+
+  .mhp-controls {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 40px;
+  }
+
+  .mhp-progress {
+    margin-bottom: 16px;
+  }
+
+  .mhp-control h3 {
+    margin: 10px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mhp-screen img,
+  .mhp-control {
+    transition: none;
+  }
+
+  .mhp-progress-fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+}

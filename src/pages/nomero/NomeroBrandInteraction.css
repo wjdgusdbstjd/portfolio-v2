@@ -1,0 +1,409 @@
+/* ==============================
+   BRAND WEB INTERACTION DESIGN
+============================== */
+
+.nbi-section {
+  width: 100%;
+
+  margin-top: 8vw;
+  padding-top: 3vw;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.nbi-section-title {
+  margin: 0 0 4vw;
+
+  color: #c8e35f;
+
+  font-size: clamp(14px, 1.1vw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ==============================
+   LAYOUT
+============================== */
+
+.nbi-layout {
+  display: grid;
+
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+
+  gap: 8vw;
+}
+
+/* ==============================
+   DIAGRAM
+============================== */
+
+.nbi-diagram {
+  width: 100%;
+  min-width: 0;
+}
+
+.nbi-home-row {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==============================
+   NODE
+============================== */
+
+.nbi-node {
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  min-height: 64px;
+
+  padding: 1.2vw 1vw;
+
+  border: 1px solid #7d7d93;
+  border-radius: 3px;
+
+  background: transparent;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: clamp(12px, 1.05vw, 19px);
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease;
+}
+
+.nbi-home {
+  width: 45%;
+}
+
+.nbi-node:hover,
+.nbi-node:focus-visible {
+  border-color: #c8e35f;
+  color: #c8e35f;
+}
+
+.nbi-node.is-active {
+  background: #c8e35f;
+  border-color: #c8e35f;
+  color: #191938;
+}
+
+.nbi-child {
+  font-weight: 500;
+}
+
+/* ==============================
+   ROOT CONNECTION
+============================== */
+
+.nbi-root-connector {
+  position: relative;
+
+  height: 64px;
+
+  transform-origin: top center;
+}
+
+.nbi-root-connector::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 50%;
+
+  height: 50%;
+
+  border-left: 1px dashed #7d7d93;
+}
+
+.nbi-connect-left,
+.nbi-connect-right {
+  position: absolute;
+
+  top: 50%;
+
+  width: 26%;
+  height: 50%;
+
+  border-top: 1px dashed #7d7d93;
+
+  box-sizing: border-box;
+
+  transition: border-color 0.3s ease;
+}
+
+.nbi-connect-left {
+  right: 50%;
+
+  border-left: 1px dashed #7d7d93;
+}
+
+.nbi-connect-right {
+  left: 50%;
+
+  border-right: 1px dashed #7d7d93;
+}
+
+/* ==============================
+   BRANCHES
+============================== */
+
+.nbi-branches {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 4%;
+}
+
+.nbi-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nbi-branch-line {
+  width: 0;
+  height: 48px;
+
+  border-left: 1px dashed #7d7d93;
+
+  transform-origin: top center;
+
+  transition: border-color 0.3s ease;
+}
+
+/* ==============================
+   ACTIVE CONNECTION
+============================== */
+
+.active-home .nbi-root-connector::before,
+.active-shop .nbi-root-connector::before,
+.active-magazine .nbi-root-connector::before {
+  border-left-color: #c8e35f;
+}
+
+.active-shop .nbi-connect-left,
+.active-home .nbi-connect-left {
+  border-color: #c8e35f;
+}
+
+.active-magazine .nbi-connect-right,
+.active-home .nbi-connect-right {
+  border-color: #c8e35f;
+}
+
+.active-shop
+.nbi-branch:first-child
+.nbi-branch-line {
+  border-left-color: #c8e35f;
+}
+
+.active-magazine
+.nbi-branch:last-child
+.nbi-branch-line {
+  border-left-color: #c8e35f;
+}
+
+.nbi-guide {
+  display: block;
+
+  margin-top: 22px;
+
+  color: #a5a5b5;
+
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ==============================
+   DESCRIPTION AREA
+============================== */
+
+.nbi-description-area {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-height: 300px;
+}
+
+.nbi-description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.nbi-number {
+  color: #a5a5b5;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  margin-bottom: 2vw;
+}
+
+.nbi-label {
+  color: #c8e35f;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  letter-spacing: 0.06em;
+
+  margin-bottom: 1vw;
+}
+
+.nbi-description h4 {
+  margin: 0 0 1.6vw;
+
+  color: #ffffff;
+
+  font-size: clamp(25px, 2.3vw, 44px);
+  font-weight: 600;
+  line-height: 1.4;
+
+  letter-spacing: -0.05em;
+  word-break: keep-all;
+}
+
+.nbi-description p {
+  margin: 0;
+
+  color: #b5b5c5;
+
+  font-size: clamp(14px, 1vw, 18px);
+  line-height: 1.9;
+
+  word-break: keep-all;
+}
+
+/* ==============================
+   PAGINATION
+============================== */
+
+.nbi-pagination {
+  display: flex;
+
+  gap: 12px;
+
+  margin-top: 30px;
+}
+
+.nbi-pagination button {
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid #7d7d93;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #b5b5c5;
+
+  font-family: inherit;
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.nbi-pagination button:hover {
+  border-color: #c8e35f;
+  color: #c8e35f;
+}
+
+.nbi-pagination button.is-active {
+  background: #c8e35f;
+  border-color: #c8e35f;
+  color: #191938;
+}
+
+/* ==============================
+   TABLET & MOBILE
+============================== */
+
+@media (max-width: 900px) {
+  .nbi-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .nbi-diagram {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .nbi-description-area {
+    min-height: 280px;
+  }
+
+  .nbi-number {
+    margin-bottom: 20px;
+  }
+
+  .nbi-label {
+    margin-bottom: 12px;
+  }
+
+  .nbi-description h4 {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nbi-section {
+    margin-top: 64px;
+    padding-top: 30px;
+  }
+
+  .nbi-section-title {
+    margin-bottom: 32px;
+  }
+
+  .nbi-node {
+    min-height: 50px;
+
+    padding: 12px 6px;
+
+    font-size: 12px;
+  }
+
+  .nbi-root-connector {
+    height: 44px;
+  }
+
+  .nbi-branch-line {
+    height: 32px;
+  }
+
+  .nbi-guide {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nbi-node,
+  .nbi-pagination button,
+  .nbi-branch-line,
+  .nbi-connect-left,
+  .nbi-connect-right {
+    transition: none;
+  }
+}

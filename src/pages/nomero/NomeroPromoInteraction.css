@@ -1,0 +1,214 @@
+/* ==============================
+   INTERACTION DESIGN
+============================== */
+
+.npi-section {
+  width: 100%;
+  margin-top: 7vw;
+}
+
+.npi-section-title {
+  margin: 0 0 2vw;
+
+  color: #191938;
+
+  font-size: clamp(14px, 1.1vw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ==============================
+   GRID
+============================== */
+
+.npi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2vw;
+}
+
+.npi-item {
+  min-width: 0;
+}
+
+/* ==============================
+   ANIMATED VISUAL
+============================== */
+
+.npi-visual {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  box-sizing: border-box;
+  padding: 2vw;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #191938;
+  color: #ffffff;
+
+  overflow: hidden;
+}
+
+.npi-visual-label {
+  position: absolute;
+
+  top: 1.3vw;
+  left: 1.3vw;
+
+  color: #ffffff80;
+
+  font-size: clamp(10px, 0.7vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.npi-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ==============================
+   01. DATA VISUALIZATION
+============================== */
+
+.npi-bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* ==============================
+   02. VISUAL HIERARCHY
+============================== */
+
+.npi-message {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  font-size: clamp(18px, 2.3vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.06em;
+}
+
+.npi-message-first {
+  color: #ffffff;
+}
+
+.npi-message-second {
+  color: #c8e35f;
+}
+
+/* ==============================
+   DESCRIPTION
+============================== */
+
+.npi-description {
+  margin-top: 1.5vw;
+  padding-top: 1.2vw;
+
+  border-top: 1px solid rgba(25, 25, 56, 0.2);
+}
+
+.npi-number {
+  display: block;
+
+  margin-bottom: 0.8vw;
+
+  color: #7d7d93;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.npi-description h4 {
+  margin: 0 0 0.8vw;
+
+  color: #191938;
+
+  font-size: clamp(18px, 1.45vw, 28px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  word-break: keep-all;
+}
+
+.npi-description p {
+  margin: 0;
+
+  color: #7d7d93;
+
+  font-size: clamp(13px, 0.95vw, 17px);
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1024px) {
+  .npi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 20px;
+  }
+
+  .npi-visual {
+    padding: 24px;
+  }
+
+  .npi-message {
+    font-size: clamp(22px, 3.2vw, 40px);
+  }
+
+  .npi-visual-label {
+    top: 16px;
+    left: 16px;
+  }
+
+  .npi-description {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+  .npi-section {
+    margin-top: 64px;
+  }
+
+  .npi-section-title {
+    margin-bottom: 24px;
+  }
+
+  .npi-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .npi-visual {
+    aspect-ratio: 16 / 10;
+  }
+
+  .npi-message {
+    font-size: clamp(26px, 7vw, 42px);
+  }
+
+  .npi-number {
+    margin-bottom: 10px;
+  }
+
+  .npi-description h4 {
+    margin-bottom: 12px;
+  }
+}

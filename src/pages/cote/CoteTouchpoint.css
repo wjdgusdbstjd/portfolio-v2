@@ -1,0 +1,274 @@
+.cote-touchpoint-section {
+  position: relative;
+  box-sizing: border-box;
+
+  width: 100%;
+
+  background: #ffffff;
+  font-family: "Pretendard", sans-serif;
+}
+
+/* FULL SCREEN IMAGE */
+
+.cote-touchpoint-frame {
+  position: relative;
+
+  width: 100%;
+  height: 100svh;
+  min-height: 650px;
+
+  overflow: hidden;
+}
+
+.cote-touchpoint-image {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* BOTTOM GRADIENT */
+
+.cote-touchpoint-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(20, 16, 12, 0.78) 0%,
+    rgba(20, 16, 12, 0.45) 25%,
+    rgba(20, 16, 12, 0.12) 55%,
+    transparent 85%
+  );
+
+  pointer-events: none;
+}
+
+/* CONTENT */
+
+.cote-touchpoint-content {
+  position: absolute;
+  z-index: 2;
+
+  left: 0;
+  bottom: 0;
+
+  box-sizing: border-box;
+
+  width: 100%;
+
+  padding: 0 3vw 3vw;
+
+  color: #fffcea;
+}
+
+/* SECTION LABEL */
+
+.cote-touchpoint-label {
+  display: block;
+
+  margin-bottom: 18px;
+
+  color: #ff9c65;
+
+  font-size: clamp(11px, 0.85vw, 16px);
+  font-weight: 500;
+
+  letter-spacing: 0.08em;
+}
+
+/* TITLE */
+
+.cote-touchpoint-content h2 {
+  margin: 0 0 12px;
+
+  color: #fffcea;
+
+  font-size: clamp(28px, 2.3vw, 44px);
+  font-weight: 600;
+
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+/* DESCRIPTION */
+
+.cote-touchpoint-content p {
+  margin: 0 0 1.6vw;
+
+  color: #fffcea;
+
+  font-size: clamp(13px, 1.05vw, 20px);
+  font-weight: 400;
+
+  line-height: 1.6;
+  letter-spacing: -0.025em;
+
+  word-break: keep-all;
+}
+
+/* KEYWORD GRID */
+
+.cote-touchpoint-keywords {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+
+  gap: 0.6vw;
+
+  padding-bottom: calc(3vw + 26px);
+}
+
+/* KEYWORD CAPSULE */
+
+.cote-touchpoint-keyword {
+  position: relative;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  padding: 14px 8px;
+
+  border: 1px solid #fffcea;
+  border-radius: 999px;
+
+  color: #fffcea;
+
+  font-size: clamp(11px, 1vw, 19px);
+  font-weight: 500;
+
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.cote-touchpoint-keyword.is-active {
+  background: #ff650b;
+  border-color: #ff650b;
+}
+
+/* VERTICAL DOTTED LINES */
+
+.cote-touchpoint-vertical {
+  position: absolute;
+
+  top: 100%;
+  left: 50%;
+
+  width: 0;
+  height: 3vw;
+
+  border-left: 1px dashed rgba(255, 252, 234, 0.55);
+
+  transform-origin: top center;
+
+  pointer-events: none;
+}
+
+/* HORIZONTAL DOTTED LINE */
+
+.cote-touchpoint-horizontal {
+  position: absolute;
+
+  left: calc((100% - 4.2vw) / 16);
+  right: calc((100% - 4.2vw) * 7 / 16 + 1.8vw);
+
+  bottom: 26px;
+
+  height: 0;
+
+  border-top: 1px dashed rgba(255, 252, 234, 0.55);
+
+  transform-origin: left center;
+
+  pointer-events: none;
+}
+
+/* KEY APPROACH LABEL */
+
+.cote-touchpoint-key-label {
+  position: absolute;
+
+  bottom: 0;
+  left: 20%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  color: #fffcea;
+
+  font-size: clamp(10px, 0.75vw, 14px);
+  font-weight: 400;
+}
+
+.cote-touchpoint-key-label span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #fffcea;
+}
+
+/* TABLET & MOBILE */
+
+@media (max-width: 1000px) {
+  .cote-touchpoint-content {
+    padding: 0 5vw 5vw;
+  }
+
+  .cote-touchpoint-keywords {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+
+    padding-bottom: 30px;
+  }
+
+  .cote-touchpoint-keyword {
+    font-size: 12px;
+
+    padding: 12px 5px;
+  }
+
+  .cote-touchpoint-vertical,
+  .cote-touchpoint-horizontal {
+    display: none;
+  }
+
+  .cote-touchpoint-key-label {
+    left: 0;
+  }
+
+  .cote-touchpoint-content p {
+    margin-bottom: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cote-touchpoint-keywords {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cote-touchpoint-content h2 {
+    font-size: 8vw;
+  }
+
+  .cote-touchpoint-image {
+    object-position: 45% center;
+  }
+}

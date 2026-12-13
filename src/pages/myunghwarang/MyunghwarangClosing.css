@@ -1,0 +1,305 @@
+.mhclosing-section {
+  width: 100%;
+
+  background: #ffffff;
+  color: #191919;
+
+  font-family: "Pretendard", sans-serif;
+}
+
+/* PROJECT CLOSING */
+
+.mhclosing-main {
+  box-sizing: border-box;
+
+  width: 100%;
+  padding: 5vw 6vw 7vw;
+}
+
+/* SECTION LABEL */
+
+.mhclosing-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+
+  color: #888888;
+}
+
+.mhclosing-label span:first-child {
+  color: #8f55fa;
+}
+
+/* CLOSING MESSAGE */
+
+.mhclosing-message {
+  padding: 6vw 0;
+}
+
+.mhclosing-message h2 {
+  margin: 0;
+
+  font-family: "Paperlogy", sans-serif;
+  font-size: clamp(40px, 7vw, 135px);
+  font-weight: 700;
+
+  line-height: 1.25;
+  letter-spacing: -0.06em;
+
+  color: #191919;
+}
+
+.mhclosing-message h2 em {
+  color: #8f55fa;
+  font-style: normal;
+}
+
+/* DESCRIPTION */
+
+.mhclosing-description {
+  width: 45%;
+
+  margin: 3vw 0 0 auto;
+}
+
+.mhclosing-description p {
+  margin: 0 0 18px;
+
+  color: #777777;
+
+  font-size: clamp(14px, 1.1vw, 20px);
+  line-height: 1.8;
+
+  word-break: keep-all;
+}
+
+.mhclosing-description p:last-child {
+  margin-bottom: 0;
+}
+
+/* PROJECT INFORMATION */
+
+.mhclosing-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 4vw;
+
+  padding-top: 3vw;
+  border-top: 1px solid #e5e5e5;
+}
+
+.mhclosing-info-item > span {
+  display: block;
+
+  margin-bottom: 22px;
+
+  color: #888888;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.mhclosing-info-item p {
+  margin: 0 0 10px;
+
+  color: #191919;
+
+  font-size: clamp(16px, 1.4vw, 27px);
+  font-weight: 400;
+
+  line-height: 1.5;
+}
+
+.mhclosing-percent {
+  color: #8f55fa;
+
+  font-size: clamp(32px, 4.5vw, 88px);
+  font-weight: 500;
+
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+/* NEXT PROJECT */
+
+.mhclosing-next {
+  box-sizing: border-box;
+
+  width: 100%;
+  padding: 4vw 6vw 2vw;
+
+  background: #ff650b;
+  color: #fffcea;
+}
+
+.mhclosing-next-link {
+  display: block;
+
+  text-decoration: none;
+  color: #fffcea;
+}
+
+.mhclosing-next-label {
+  display: block;
+
+  margin-bottom: 20px;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+
+  color: #fffcea;
+
+  opacity: 0.75;
+}
+
+.mhclosing-next-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mhclosing-next-row h2 {
+  margin: 0;
+
+  font-family: "Pretendard", sans-serif;
+  font-size: clamp(40px, 6vw, 115px);
+  font-weight: 600;
+
+  line-height: 1;
+  letter-spacing: -0.055em;
+
+  color: #fffcea;
+
+  transition: transform 0.4s ease;
+}
+
+.mhclosing-next-row p {
+  margin: 18px 0 0;
+
+  font-size: clamp(14px, 1.2vw, 23px);
+  font-weight: 400;
+
+  color: #fffcea;
+
+  opacity: 0.8;
+}
+
+.mhclosing-next-arrow {
+  display: block;
+
+  font-size: clamp(45px, 6vw, 115px);
+  font-weight: 300;
+  line-height: 1;
+
+  color: #fffcea;
+
+  transition: transform 0.4s ease;
+}
+
+/* HOVER */
+
+.mhclosing-next-link:hover
+.mhclosing-next-row h2 {
+  transform: translateX(8px);
+}
+
+.mhclosing-next-link:hover
+.mhclosing-next-arrow {
+  transform: translate(8px, -8px);
+}
+
+/* FOOTER */
+
+.mhclosing-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 3.5vw;
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(255, 252, 234, 0.35);
+
+  font-size: 12px;
+
+  color: #fffcea;
+}
+
+.mhclosing-footer a {
+  color: #fffcea;
+  text-decoration: none;
+}
+
+.mhclosing-footer span {
+  opacity: 0.65;
+}
+
+.mhclosing-footer a:hover {
+  text-decoration: underline;
+}
+
+.mhclosing-next-link:focus-visible,
+.mhclosing-footer a:focus-visible {
+  outline: 2px solid #fffcea;
+  outline-offset: 6px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .mhclosing-main {
+    padding: 60px 6vw;
+  }
+
+  .mhclosing-message {
+    padding: 45px 0;
+  }
+
+  .mhclosing-description {
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  .mhclosing-info {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+    padding-top: 30px;
+  }
+
+  .mhclosing-info-item > span {
+    margin-bottom: 12px;
+  }
+
+  .mhclosing-next {
+    padding: 35px 6vw 24px;
+  }
+
+  .mhclosing-next-row h2 {
+    font-size: clamp(28px, 7vw, 52px);
+  }
+
+  .mhclosing-next-arrow {
+    font-size: 40px;
+  }
+
+  .mhclosing-next-row p {
+    margin-top: 12px;
+  }
+
+  .mhclosing-footer {
+    margin-top: 30px;
+    gap: 12px;
+    font-size: 10px;
+  }
+}

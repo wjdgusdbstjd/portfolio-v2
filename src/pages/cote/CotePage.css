@@ -1,0 +1,54 @@
+.cote-page {
+  width: 100%;
+  min-height: 100vh;
+
+  background: #fffcea;
+  color: #ff650b;
+
+  font-family: "Pretendard", sans-serif;
+}
+
+/* COMMON HEADER */
+
+.cote-page-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  z-index: 100;
+
+  box-sizing: border-box;
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 32px 3vw;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0)
+  );
+}
+
+.cote-page-header a {
+  color: #FF650B;
+
+  font-family: "Pretendard", sans-serif;
+  font-size: clamp(12px, 0.9vw, 17px);
+  font-weight: 500;
+
+  text-decoration: none;
+}
+
+.cote-page-header a:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .cote-page-header {
+    padding: 24px 5vw;
+  }
+}

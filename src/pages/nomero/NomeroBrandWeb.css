@@ -1,0 +1,559 @@
+/* ==============================
+   BRAND WEB
+============================== */
+
+.nbw-section {
+  box-sizing: border-box;
+
+  width: 100%;
+  padding: 5vw 5vw 8vw;
+
+  background: #191938;
+  color: #ffffff;
+}
+
+.nbw-section .nomero-v2-section-label {
+  color: #c8e35f;
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==============================
+   INTRO
+============================== */
+
+.nbw-intro {
+  display: grid;
+
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: end;
+
+  gap: 6vw;
+
+  margin-top: 5vw;
+  margin-bottom: 6vw;
+}
+
+.nbw-heading {
+  margin: 0;
+
+  font-size: clamp(42px, 6.5vw, 130px);
+  font-weight: 700;
+  line-height: 1.04;
+
+  letter-spacing: -0.065em;
+}
+
+.nbw-heading-line {
+  overflow: hidden;
+}
+
+.nbw-heading-line span {
+  display: block;
+}
+
+.nbw-accent {
+  color: #c8e35f;
+}
+
+/* ==============================
+   DESCRIPTION
+============================== */
+
+.nbw-description {
+  padding-bottom: 0.5vw;
+}
+
+.nbw-description h3 {
+  margin: 0 0 1.3vw;
+
+  font-size: clamp(20px, 1.7vw, 34px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.04em;
+
+  word-break: keep-all;
+}
+
+.nbw-description p {
+  margin: 0;
+
+  color: #b5b5c5;
+
+  font-size: clamp(14px, 1vw, 18px);
+  font-weight: 400;
+  line-height: 1.9;
+
+  word-break: keep-all;
+}
+
+/* ==============================
+   TECH STACK
+============================== */
+
+.nbw-tech {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 24px;
+}
+
+.nbw-tech span {
+  padding: 7px 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 100px;
+
+  color: #d4d4de;
+
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* ==============================
+   WEBSITE PREVIEW
+============================== */
+
+.nbw-preview {
+  width: 86%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+}
+
+.nbw-preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+
+  color: #c8e35f;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* ==============================
+   BROWSER FRAME
+============================== */
+
+.nbw-browser {
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+}
+
+.nbw-browser-bar {
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 14px 18px;
+
+  background: #e8e8e8;
+}
+
+.nbw-browser-dots {
+  display: flex;
+  flex-shrink: 0;
+
+  gap: 7px;
+}
+
+.nbw-browser-dots span {
+  display: block;
+
+  width: 11px;
+  height: 11px;
+
+  border-radius: 50%;
+}
+
+.nbw-browser-dots span:nth-child(1) {
+  background: #ff6058;
+}
+
+.nbw-browser-dots span:nth-child(2) {
+  background: #ffbd2e;
+}
+
+.nbw-browser-dots span:nth-child(3) {
+  background: #28c840;
+}
+
+.nbw-browser-address {
+  flex: 1;
+  min-width: 0;
+
+  padding: 10px 16px;
+
+  background: #ffffff;
+  color: #7d7d93;
+
+  border-radius: 5px;
+
+  font-size: 12px;
+  text-align: center;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==============================
+   IFRAME
+============================== */
+
+.nbw-browser-content {
+  position: relative;
+
+  width: 100%;
+  height: min(48vw, 65svh);
+
+  background: #f5f5f5;
+  overflow: hidden;
+}
+
+.nbw-browser-content iframe {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border: none;
+
+  pointer-events: none;
+}
+
+.nbw-browser-content.is-exploring iframe {
+  pointer-events: auto;
+}
+
+/* ==============================
+   PREVIEW OVERLAY
+============================== */
+
+.nbw-preview-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(17, 17, 17, 0.543);
+}
+
+.nbw-preview-overlay button {
+  padding: 16px 28px;
+
+  border: none;
+  border-radius: 100px;
+
+  background: #191938;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.nbw-preview-overlay button:hover {
+  background: #c8e35f;
+  color: #191938;
+
+  transform: translateY(-3px);
+}
+
+/* ==============================
+   TEMPORARY PLACEHOLDER
+============================== */
+
+.nbw-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  background: #c8e35f;
+  color: #191938;
+}
+
+.nbw-placeholder strong {
+  font-size: clamp(40px, 10vw, 160px);
+  font-weight: 800;
+  letter-spacing: -0.08em;
+}
+
+.nbw-placeholder span {
+  font-size: 14px;
+}
+
+/* ==============================
+   PREVIEW FOOTER
+============================== */
+
+.nbw-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-top: 20px;
+
+  color: #a5a5b5;
+  font-size: 13px;
+}
+
+.nbw-preview-footer a,
+.nbw-exit-button {
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.nbw-exit-button {
+  padding: 0;
+
+  border: none;
+  background: none;
+
+  cursor: pointer;
+}
+
+.nbw-preview-footer a:hover,
+.nbw-exit-button:hover {
+  color: #c8e35f;
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1024px) {
+  .nbw-intro {
+    grid-template-columns: 1fr;
+    gap: 30px;
+
+    margin-top: 50px;
+    margin-bottom: 50px;
+  }
+
+  .nbw-description {
+    max-width: 650px;
+  }
+
+  .nbw-preview {
+    width: 94%;
+  }
+
+  .nbw-browser-content {
+    height: min(58vw, 65svh);
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+  .nbw-section {
+    padding: 40px 5vw 64px;
+  }
+
+  .nbw-heading {
+    font-size: clamp(30px, 8.8vw, 52px);
+  }
+
+  .nbw-intro {
+    margin-top: 36px;
+    margin-bottom: 40px;
+  }
+
+  .nbw-description h3 {
+    margin-bottom: 15px;
+  }
+
+  .nbw-preview {
+    width: 100%;
+  }
+
+  .nbw-browser-bar {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .nbw-browser-dots span {
+    width: 7px;
+    height: 7px;
+  }
+
+  .nbw-browser-content {
+    height: 55svh;
+  }
+
+  .nbw-preview-heading,
+  .nbw-preview-footer {
+    font-size: 11px;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .nbw-preview-overlay button {
+    transition: none;
+  }
+}
+
+
+
+
+/* ==============================
+   BRAND WEB PAGE NAVIGATION
+============================== */
+
+.nbw-page-tabs {
+  display: flex;
+  align-items: center;
+
+  gap: 2.5vw;
+
+  margin-bottom: 24px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.nbw-page-tab {
+  position: relative;
+
+  padding: 15px 0;
+
+  border: none;
+  background: none;
+
+  color: #b5b5c5;
+
+  font-family: inherit;
+  font-size: clamp(13px, 1vw, 18px);
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition: color 0.3s ease;
+}
+
+/* 하단 강조 라인 */
+
+.nbw-page-tab::after {
+  content: "";
+
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: #c8e35f;
+
+  transform: scaleX(0);
+  transform-origin: left center;
+
+  transition: transform 0.4s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 활성화 및 호버 */
+
+.nbw-page-tab:hover,
+.nbw-page-tab:focus-visible,
+.nbw-page-tab.is-active {
+  color: #c8e35f;
+}
+
+.nbw-page-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ==============================
+   PAGE TRANSITION
+============================== */
+
+.nbw-browser-content iframe {
+  animation: nbwPageReveal 0.7s ease both;
+}
+
+@keyframes nbwPageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+  .nbw-page-tabs {
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 16px;
+  }
+
+  .nbw-page-tab {
+    padding: 12px 0;
+
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .nbw-page-tabs {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 16px;
+  }
+}
+
+/* 모션 줄이기 설정 */
+
+@media (prefers-reduced-motion: reduce) {
+  .nbw-page-tab,
+  .nbw-page-tab::after {
+    transition: none;
+  }
+
+  .nbw-browser-content iframe {
+    animation: none;
+  }
+}

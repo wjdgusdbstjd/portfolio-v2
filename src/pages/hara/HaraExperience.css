@@ -1,0 +1,614 @@
+/* ==============================
+   EXPERIENCE SECTION
+============================== */
+
+.hex-section {
+  box-sizing: border-box;
+
+  width: 100%;
+  padding: 5vw 5vw 9vw;
+
+  background: #ffffff;
+  color: #171717;
+
+  font-family: "Pretendard", sans-serif;
+}
+
+.hex-section * {
+  box-sizing: border-box;
+}
+
+/* ==============================
+   SECTION LABEL
+============================== */
+
+.hex-section-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* ==============================
+   MAIN LAYOUT
+============================== */
+
+.hex-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.4fr);
+
+  align-items: center;
+
+  gap: 5vw;
+
+  margin-top: 6vw;
+}
+
+/* ==============================
+   LEFT CONTENT
+============================== */
+
+.hex-content {
+  min-width: 0;
+}
+
+.hex-content h2 {
+  margin: 0;
+
+  font-size: clamp(32px, 4vw, 76px);
+  font-weight: 500;
+
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+}
+
+.hex-description {
+  max-width: 100%;
+
+  margin: 28px 0 40px;
+
+  font-size: clamp(14px, 1.05vw, 18px);
+  line-height: 1.7;
+
+  color: #777777;
+  word-break: keep-all;
+}
+
+/* ==============================
+   DESIGN APPROACH
+============================== */
+
+.hex-approach-item {
+  padding: 24px 0;
+
+  border-top: 1px solid #dddddd;
+}
+
+.hex-approach-item:last-child {
+  padding-bottom: 0;
+}
+
+.hex-approach-item h3 {
+  margin: 0 0 12px;
+
+  font-size: clamp(19px, 1.6vw, 30px);
+  font-weight: 500;
+
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.hex-approach-item p {
+  max-width: 100%;
+
+  margin: 0;
+
+  font-size: clamp(14px, 1vw, 17px);
+  line-height: 1.7;
+
+  color: #777777;
+  word-break: keep-all;
+}
+
+/* ==============================
+   LIVE WEBSITE
+============================== */
+
+.hex-web-area {
+  width: 100%;
+  min-width: 0;
+}
+
+.hex-web-preview {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 16 / 10;
+
+  overflow: hidden;
+
+  border: 1px solid #dddddd;
+  background: #ffffff;
+}
+
+.hex-web-preview iframe {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border: none;
+}
+
+/* ==============================
+   WEB FOOTER
+============================== */
+
+.hex-web-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+  margin-top: 16px;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.hex-web-footer > span {
+  color: #777777;
+  letter-spacing: 0.04em;
+}
+
+.hex-web-footer a {
+  color: #171717;
+
+  font-size: 12px;
+
+  text-decoration: none;
+}
+
+.hex-web-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ==============================
+   EXPERIENCE FLOW SECTION
+============================== */
+
+.hex-flow-section {
+  margin-top: 9vw;
+  padding-top: 4vw;
+
+  border-top: 1px solid #dddddd;
+}
+
+.hex-flow-heading {
+  margin-bottom: 3vw;
+}
+
+.hex-flow-heading h3 {
+  margin: 0;
+
+  font-size: clamp(28px, 3.5vw, 65px);
+  font-weight: 500;
+
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.hex-flow-heading p {
+  max-width: 520px;
+
+  margin: 20px 0 0;
+
+  color: #777777;
+
+  font-size: clamp(14px, 1vw, 17px);
+  line-height: 1.7;
+
+  word-break: keep-all;
+}
+
+/* ==============================
+   FLOW LAYOUT
+============================== */
+
+.hex-flow {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 3vw;
+}
+
+.hex-flow-item {
+  min-width: 0;
+}
+
+.hex-diagram {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #d9d9d9;
+}
+
+/* ==============================
+   DIAGRAM TYPOGRAPHY
+============================== */
+
+.hex-word {
+  position: absolute;
+
+  left: 12%;
+
+  font-size: clamp(13px, 1.35vw, 25px);
+  font-weight: 500;
+
+  line-height: 1;
+  letter-spacing: -0.035em;
+
+  white-space: nowrap;
+
+  transform-origin: left center;
+}
+
+.hex-word-1 {
+  top: 18%;
+}
+
+.hex-word-2 {
+  top: 29%;
+}
+
+.hex-word-3 {
+  top: 40%;
+}
+
+.hex-word-4 {
+  top: 51%;
+}
+
+.hex-word-5 {
+  top: 62%;
+}
+
+.hex-word-6 {
+  top: 73%;
+}
+
+/* ==============================
+   READ
+============================== */
+
+.hex-read::after {
+  content: "";
+
+  position: absolute;
+
+  top: 15%;
+  left: 8%;
+
+  width: 84%;
+  height: 1px;
+
+  background: #c4c4c4;
+
+  animation: hex-read-scan 6s ease-in-out infinite;
+
+  animation-play-state: paused;
+}
+
+/* ==============================
+   INTERACT
+============================== */
+
+.hex-interact .hex-word-1 {
+  animation: hex-move-1 6s ease-in-out infinite;
+}
+
+.hex-interact .hex-word-2 {
+  animation: hex-remove 6s ease-in-out infinite;
+}
+
+.hex-interact .hex-word-3 {
+  animation: hex-move-3 6s ease-in-out infinite;
+}
+
+.hex-interact .hex-word-4 {
+  animation: hex-move-4 6s ease-in-out infinite;
+}
+
+.hex-interact .hex-word-5 {
+  animation: hex-remove 6s ease-in-out infinite;
+}
+
+.hex-interact .hex-word-6 {
+  animation: hex-move-6 6s ease-in-out infinite;
+}
+
+/* ==============================
+   REINTERPRET
+============================== */
+
+.hex-reinterpret .hex-word-1,
+.hex-reinterpret .hex-word-2,
+.hex-reinterpret .hex-word-3,
+.hex-reinterpret .hex-word-5,
+.hex-reinterpret .hex-word-6 {
+  display: none;
+}
+
+.hex-reinterpret .hex-word-4 {
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  animation: hex-possibility
+    6s ease-in-out infinite;
+}
+
+/* ==============================
+   ANIMATION PLAY STATE
+============================== */
+
+.hex-interact .hex-word,
+.hex-reinterpret .hex-word {
+  animation-play-state: paused;
+}
+
+.hex-flow-section.is-playing
+.hex-read::after,
+
+.hex-flow-section.is-playing
+.hex-interact .hex-word,
+
+.hex-flow-section.is-playing
+.hex-reinterpret .hex-word {
+  animation-play-state: running;
+}
+
+/* ==============================
+   FLOW CAPTION
+============================== */
+
+.hex-flow-caption {
+  margin-top: 24px;
+
+  text-align: center;
+}
+
+.hex-flow-caption h4 {
+  margin: 0 0 12px;
+
+  font-size: clamp(23px, 2vw, 38px);
+  font-weight: 500;
+
+  letter-spacing: -0.04em;
+}
+
+.hex-flow-caption p {
+  margin: 0 auto;
+
+  color: #777777;
+
+  font-size: clamp(13px, 1vw, 17px);
+  line-height: 1.6;
+
+  word-break: keep-all;
+}
+
+/* ==============================
+   KEYFRAMES
+============================== */
+
+@keyframes hex-read-scan {
+  0% {
+    top: 15%;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  70% {
+    top: 82%;
+    opacity: 1;
+  }
+
+  85%,
+  100% {
+    top: 82%;
+    opacity: 0;
+  }
+}
+
+@keyframes hex-move-1 {
+  0%,
+  10%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  40%,
+  75% {
+    transform: translate(35%, -25%);
+  }
+}
+
+@keyframes hex-move-3 {
+  0%,
+  10%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  40%,
+  75% {
+    transform: translate(90%, -70%);
+  }
+}
+
+@keyframes hex-move-4 {
+  0%,
+  10%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  40%,
+  75% {
+    transform: translate(60%, 130%);
+  }
+}
+
+@keyframes hex-move-6 {
+  0%,
+  10%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  40%,
+  75% {
+    transform: translate(10%, 180%);
+  }
+}
+
+@keyframes hex-remove {
+  0%,
+  15%,
+  100% {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+
+  35%,
+  75% {
+    opacity: 0;
+
+    transform: scale(0.7);
+  }
+}
+
+@keyframes hex-possibility {
+  0%,
+  100% {
+    opacity: 0.45;
+
+    transform: translate(-50%, -50%)
+      scale(1);
+  }
+
+  40%,
+  75% {
+    opacity: 1;
+
+    transform: translate(-50%, -50%)
+      scale(1.4);
+  }
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 900px) {
+
+  .hex-layout {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .hex-content h2 {
+    font-size: clamp(36px, 7vw, 65px);
+  }
+
+  .hex-flow-section {
+    margin-top: 70px;
+    padding-top: 40px;
+  }
+
+  .hex-flow-heading {
+    margin-bottom: 30px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .hex-section {
+    padding: 40px 5vw 70px;
+  }
+
+  .hex-section-label {
+    font-size: 10px;
+  }
+
+  .hex-description {
+    margin: 24px 0 30px;
+  }
+
+  .hex-approach-item {
+    padding: 20px 0;
+  }
+
+  .hex-flow {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+  }
+
+  .hex-word {
+    font-size: clamp(15px, 4vw, 24px);
+  }
+
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hex-content > *,
+  .hex-web-area,
+  .hex-flow-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hex-diagram *,
+  .hex-diagram::after {
+    animation: none !important;
+  }
+
+  .hex-read::after {
+    display: none;
+  }
+
+}

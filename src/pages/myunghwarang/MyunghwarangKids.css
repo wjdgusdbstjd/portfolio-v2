@@ -1,0 +1,381 @@
+/* ==============================
+   FOR KIDS
+============================== */
+
+.mhk-section {
+  --mhk-purple: #8F55FA;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  padding: 5vw 6vw 8vw;
+
+  background: #ffffff;
+  color: #222222;
+
+  font-family: "Pretendard", sans-serif;
+}
+
+.mhk-section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid #dedede;
+
+  color: #777777;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* ==============================
+   INTRO
+============================== */
+
+.mhk-intro {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+
+  align-items: end;
+
+  gap: 4vw;
+
+  margin: 5vw 0 5vw;
+}
+
+.mhk-intro h2 {
+  margin: 0;
+
+  font-family: "Paperlogy", sans-serif;
+  font-size: clamp(32px, 4.2vw, 80px);
+  font-weight: 600;
+
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+
+  word-break: keep-all;
+}
+
+.mhk-intro h2 em {
+  color: var(--mhk-purple);
+  font-style: normal;
+}
+
+.mhk-intro p {
+  margin: 0;
+
+  color: #666666;
+
+  font-size: clamp(14px, 1.05vw, 19px);
+  line-height: 1.8;
+
+  word-break: keep-all;
+}
+
+/* ==============================
+   SHOWCASE LAYOUT
+============================== */
+
+.mhk-showcase {
+  display: grid;
+
+  grid-template-columns: 1.2fr 0.8fr;
+
+  align-items: start;
+
+  gap: 5vw;
+}
+
+/* ==============================
+   STICKY TABLET
+============================== */
+
+.mhk-sticky {
+  position: sticky;
+
+  top: 18vh;
+
+  min-width: 0;
+}
+
+/* 태블릿 외부 프레임 */
+
+.mhk-tablet {
+  position: relative;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  padding: 9px;
+
+  background: #171717;
+
+  border: 2px solid #414141;
+  border-radius: 24px;
+
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.08),
+    0 15px 30px rgba(0, 0, 0, 0.10),
+    0 35px 65px rgba(0, 0, 0, 0.08);
+}
+
+/* 전면 카메라 */
+
+.mhk-camera {
+  position: absolute;
+
+  z-index: 5;
+
+  top: 5px;
+  left: 50%;
+
+  width: 5px;
+  height: 5px;
+
+  background: #303c4b;
+
+  border-radius: 50%;
+
+  transform: translateX(-50%);
+}
+
+/* ==============================
+   TABLET SCREEN
+============================== */
+
+.mhk-screen {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 1.54 / 1;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border-radius: 14px;
+}
+
+.mhk-screen img {
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  opacity: 0;
+
+  transform: scale(1.025);
+
+  transition:
+    opacity 0.65s ease,
+    transform 0.9s ease;
+}
+
+.mhk-screen img.is-active {
+  opacity: 1;
+
+  transform: scale(1);
+}
+
+/* ==============================
+   PROGRESS
+============================== */
+
+.mhk-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 26px;
+}
+
+.mhk-progress span {
+  width: 7px;
+  height: 7px;
+
+  background: #ded4f5;
+
+  border-radius: 20px;
+
+  transition:
+    width 0.4s ease,
+    background 0.4s ease;
+}
+
+.mhk-progress span.is-active {
+  width: 28px;
+
+  background: var(--mhk-purple);
+}
+
+/* ==============================
+   DESIGN APPROACH
+============================== */
+
+.mhk-steps {
+  min-width: 0;
+}
+
+.mhk-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  min-height: 48vh;
+
+  padding: 35px 0;
+
+  border-top: 1px solid #e2e2e2;
+
+  opacity: 0.4;
+
+  transition: opacity 0.5s ease;
+}
+
+.mhk-step.is-active {
+  opacity: 1;
+}
+
+.mhk-step:last-child {
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.mhk-keyword {
+  display: block;
+
+  color: #999999;
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+
+  transition: color 0.4s ease;
+}
+
+.mhk-step.is-active .mhk-keyword {
+  color: var(--mhk-purple);
+}
+
+.mhk-step h3 {
+  margin: 20px 0;
+
+  font-family: "Paperlogy", sans-serif;
+  font-size: clamp(24px, 2.25vw, 42px);
+  font-weight: 600;
+
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+
+  word-break: keep-all;
+}
+
+.mhk-step p {
+  margin: 0;
+
+  color: #666666;
+
+  font-size: clamp(14px, 1.05vw, 19px);
+  line-height: 1.8;
+
+  word-break: keep-all;
+}
+
+.mhk-mobile-tablet {
+  display: none;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+  .mhk-section {
+    padding: 50px 6vw 70px;
+  }
+
+  .mhk-section-label {
+    font-size: 10px;
+  }
+
+  .mhk-intro {
+    grid-template-columns: 1fr;
+
+    gap: 24px;
+
+    margin: 40px 0;
+  }
+
+  .mhk-showcase {
+    display: block;
+  }
+
+  .mhk-sticky {
+    display: none;
+  }
+
+  .mhk-step {
+    min-height: auto;
+
+    padding: 30px 0 45px;
+
+    opacity: 1;
+  }
+
+  .mhk-mobile-tablet {
+    display: block;
+
+    padding: 8px;
+    margin-bottom: 28px;
+
+    background: #171717;
+
+    border-radius: 18px;
+
+    box-shadow:
+      0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .mhk-mobile-tablet img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 10px;
+  }
+
+  .mhk-keyword {
+    color: var(--mhk-purple);
+  }
+
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mhk-screen img,
+  .mhk-progress span,
+  .mhk-step,
+  .mhk-keyword {
+    transition: none;
+  }
+
+}

@@ -1,0 +1,278 @@
+.cote-closing-section {
+  position: relative;
+  box-sizing: border-box;
+
+  width: 100%;
+
+  background: #ffffff;
+
+  font-family: "Pretendard", sans-serif;
+}
+
+/* PROJECT SUMMARY */
+
+.cote-closing-summary {
+  box-sizing: border-box;
+
+  width: 100%;
+
+  padding: 9vw 6vw 8vw;
+}
+
+.cote-closing-label {
+  display: block;
+
+  margin-bottom: 2.5vw;
+
+  color: #ff650b;
+
+  font-size: clamp(12px, 0.9vw, 16px);
+  font-weight: 600;
+
+  letter-spacing: 0.05em;
+}
+
+/* TITLE */
+
+.cote-closing-title {
+  margin: 0;
+
+  color: #ff650b;
+
+  font-size: clamp(38px, 6.8vw, 130px);
+  font-weight: 600;
+
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+}
+
+/* DESCRIPTION */
+
+.cote-closing-description {
+  width: 43%;
+
+  margin-top: 3.5vw;
+  margin-left: auto;
+}
+
+.cote-closing-description p {
+  margin: 0;
+
+  color: #777777;
+
+  font-size: clamp(14px, 1.1vw, 20px);
+  font-weight: 400;
+
+  line-height: 1.8;
+
+  word-break: keep-all;
+}
+
+/* PROJECT INFORMATION */
+
+.cote-closing-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 4vw;
+
+  margin-top: 6vw;
+  padding-top: 2.5vw;
+
+  border-top: 1px solid rgba(255, 101, 11, 0.2);
+}
+
+.cote-closing-meta-item span {
+  display: block;
+
+  margin-bottom: 20px;
+
+  color: #999999;
+
+  font-size: clamp(11px, 0.8vw, 15px);
+  font-weight: 500;
+
+  letter-spacing: 0.05em;
+}
+
+.cote-closing-meta-item p {
+  margin: 0 0 10px;
+
+  color: #ff650b;
+
+  font-size: clamp(16px, 1.4vw, 26px);
+  font-weight: 500;
+
+  line-height: 1.5;
+}
+
+/* BACK TO WORKS */
+
+.cote-closing-back {
+  position: relative;
+
+  display: block;
+
+  box-sizing: border-box;
+
+  width: 100%;
+
+  padding: 3.5vw 6vw;
+
+  overflow: hidden;
+
+  background: #ff650b;
+  color: #fffcea;
+
+  text-decoration: none;
+
+  transition: background-color 0.4s ease;
+}
+
+.cote-closing-back-label {
+  display: block;
+
+  margin-bottom: 18px;
+
+  color: rgba(255, 252, 234, 0.75);
+
+  font-size: clamp(11px, 0.85vw, 15px);
+  font-weight: 500;
+
+  letter-spacing: 0.06em;
+}
+
+.cote-closing-back-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+.cote-closing-back-main h2 {
+  margin: 0;
+
+  color: #fffcea;
+
+  font-size: clamp(35px, 5vw, 96px);
+  font-weight: 600;
+
+  letter-spacing: -0.055em;
+
+  transition: transform 0.5s ease;
+}
+
+.cote-closing-arrow {
+  display: block;
+
+  color: #fffcea;
+
+  font-size: clamp(36px, 4.5vw, 85px);
+  font-weight: 300;
+
+  line-height: 1;
+
+  transition: transform 0.5s ease;
+}
+
+/* HOVER */
+
+.cote-closing-back:hover {
+  background: #ed5805;
+}
+
+.cote-closing-back:hover h2 {
+  transform: translateX(12px);
+}
+
+.cote-closing-back:hover .cote-closing-arrow {
+  transform: translate(6px, -6px);
+}
+
+/* FOOTER */
+
+.cote-closing-footer {
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  padding: 1.8vw 3vw;
+
+  background: #ff650b;
+
+  border-top: 1px solid rgba(255, 252, 234, 0.25);
+}
+
+.cote-closing-footer a {
+  color: #fffcea;
+
+  font-size: clamp(11px, 0.8vw, 15px);
+  font-weight: 500;
+
+  text-decoration: none;
+}
+
+.cote-closing-footer span {
+  color: rgba(255, 252, 234, 0.75);
+
+  font-size: clamp(10px, 0.75vw, 14px);
+  font-weight: 400;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .cote-closing-summary {
+    padding: 80px 6vw;
+  }
+
+  .cote-closing-label {
+    margin-bottom: 25px;
+  }
+
+  .cote-closing-title {
+    font-size: 8vw;
+  }
+
+  .cote-closing-description {
+    width: 100%;
+    margin-top: 30px;
+  }
+
+  .cote-closing-meta {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 30px;
+
+    margin-top: 45px;
+    padding-top: 30px;
+  }
+
+  .cote-closing-meta-item span {
+    margin-bottom: 12px;
+  }
+
+  .cote-closing-back {
+    padding: 35px 6vw;
+  }
+
+  .cote-closing-footer {
+    padding: 20px 6vw;
+    gap: 15px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .cote-closing-back,
+  .cote-closing-back-main h2,
+  .cote-closing-arrow {
+    transition: none;
+  }
+}

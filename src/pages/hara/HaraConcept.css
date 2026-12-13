@@ -1,0 +1,467 @@
+/* ==============================
+   HARA — DESIGN CONCEPT
+============================== */
+
+.hco-section {
+  box-sizing: border-box;
+
+  width: 100%;
+
+  padding: 5vw 5vw 8vw;
+
+  background: #ffffff;
+  color: #171717;
+}
+
+
+/* ==============================
+   SECTION LABEL
+============================== */
+
+.hco-section-label {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding-bottom: 22px;
+
+  border-bottom: 1px solid
+    rgba(0, 0, 0, 0.18);
+
+  color: #777777;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+
+/* ==============================
+   HEADING
+============================== */
+
+.hco-heading {
+  padding: 5vw 0 4vw;
+}
+
+.hco-heading h2 {
+  margin: 0;
+
+  font-size: clamp(42px, 5.5vw, 110px);
+
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+
+/* ==============================
+   THREE COLUMN GRID
+============================== */
+
+.hco-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 3vw;
+}
+
+.hco-item {
+  min-width: 0;
+
+  background: transparent;
+}
+
+
+/* ==============================
+   INTERACTIVE VISUALS
+============================== */
+
+.hco-visual {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 1 / 1;
+
+  background: #ffffff;
+
+  overflow: hidden;
+
+  user-select: none;
+
+  pointer-events: none;
+}
+
+
+/* ==============================
+   WHITE — PAPER
+============================== */
+
+.hco-white {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  perspective: 900px;
+}
+
+.hco-paper-stack {
+  position: relative;
+
+  width: 41%;
+  aspect-ratio: 0.85;
+
+  animation:
+    hco-paper-stack-motion
+    5s ease-in-out infinite;
+
+  animation-play-state: paused;
+}
+
+.hco-paper {
+  position: absolute;
+
+  inset: 0;
+
+  background: #ffffff;
+
+  box-shadow:
+    10px 14px 28px
+    rgba(0, 0, 0, 0.12);
+}
+
+.hco-paper-front {
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #fafafa
+  );
+
+  animation:
+    hco-paper-front-motion
+    5s ease-in-out infinite;
+
+  animation-play-state: paused;
+}
+
+.hco-paper-back {
+  background: #f5f5f5;
+
+  transform:
+    translate(8%, 5%)
+    rotate(9deg);
+
+  animation:
+    hco-paper-back-motion
+    5s ease-in-out infinite;
+
+  animation-play-state: paused;
+}
+
+
+/* 종이 전체의 움직임 */
+
+@keyframes hco-paper-stack-motion {
+
+  0%, 100% {
+    transform:
+      rotateX(0deg)
+      rotateY(0deg)
+      rotate(0deg);
+  }
+
+  50% {
+    transform:
+      rotateX(15deg)
+      rotateY(-20deg)
+      rotate(-5deg);
+  }
+
+}
+
+
+/* 앞쪽 종이 */
+
+@keyframes hco-paper-front-motion {
+
+  0%, 100% {
+    transform:
+      translate(0, 0)
+      rotate(0deg);
+
+    box-shadow:
+      10px 14px 28px
+      rgba(0, 0, 0, 0.12);
+  }
+
+  50% {
+    transform:
+      translate(-35%, -18%)
+      rotate(-27deg);
+
+    box-shadow:
+      24px 30px 45px
+      rgba(0, 0, 0, 0.18);
+  }
+
+}
+
+
+/* 뒤쪽 종이 */
+
+@keyframes hco-paper-back-motion {
+
+  0%, 100% {
+    transform:
+      translate(8%, 5%)
+      rotate(9deg);
+  }
+
+  50% {
+    transform:
+      translate(38%, 18%)
+      rotate(27deg);
+  }
+
+}
+
+
+/* ==============================
+   EMPTINESS — DOTS
+============================== */
+
+.hco-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation:
+    hco-emptiness-motion
+    6s ease-in-out infinite;
+
+  animation-delay: var(--delay, 0s);
+
+  animation-play-state: paused;
+}
+
+@keyframes hco-emptiness-motion {
+
+  0%, 100% {
+    opacity: 0.85;
+
+    transform: scale(1);
+  }
+
+  25%, 65% {
+    opacity: 0;
+
+    transform: scale(0);
+  }
+
+}
+
+
+/* ==============================
+   SENSE — WAVES
+============================== */
+
+.hco-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation:
+    hco-sense-motion
+    4.5s ease-in-out infinite;
+
+  animation-delay: var(--delay, 0s);
+
+  animation-play-state: paused;
+}
+
+@keyframes hco-sense-motion {
+
+  0%, 100% {
+    transform:
+      translate(0, 0)
+      scale(1)
+      rotate(0deg);
+  }
+
+  25% {
+    transform:
+      translate(20px, -12px)
+      scale(1.16, 0.72)
+      rotate(25deg);
+  }
+
+  50% {
+    transform:
+      translate(-20px, 15px)
+      scale(0.70, 1.18)
+      rotate(-25deg);
+  }
+
+  75% {
+    transform:
+      translate(10px, 18px)
+      scale(1.08, 0.8)
+      rotate(15deg);
+  }
+
+}
+
+
+/* ==============================
+   AUTOMATIC MOTION CONTROL
+============================== */
+
+/* 화면에 들어왔을 때 자동 재생 */
+
+.hco-section.is-playing .hco-paper-stack,
+.hco-section.is-playing .hco-paper-front,
+.hco-section.is-playing .hco-paper-back,
+.hco-section.is-playing .hco-dot,
+.hco-section.is-playing .hco-wave {
+  animation-play-state: running;
+}
+
+
+/* ==============================
+   CONCEPT DESCRIPTION
+============================== */
+
+.hco-item-description {
+  padding-top: 26px;
+
+  border-top: 1px solid
+    rgba(0, 0, 0, 0.2);
+}
+
+.hco-item-description h3 {
+  margin: 0 0 10px;
+
+  color: #171717;
+
+  font-size: clamp(28px, 2.8vw, 56px);
+
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.hco-item-description > span {
+  display: block;
+
+  color: #777777;
+
+  font-size: clamp(12px, 0.95vw, 17px);
+
+  font-weight: 500;
+}
+
+.hco-item-description p {
+  max-width: 340px;
+
+  margin: 22px 0 0;
+
+  color: #555555;
+
+  font-size: clamp(13px, 1vw, 18px);
+
+  font-weight: 400;
+  line-height: 1.7;
+
+  word-break: keep-all;
+}
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1024px) {
+
+  .hco-grid {
+    gap: 24px;
+  }
+
+  .hco-item-description {
+    padding-top: 20px;
+  }
+
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 768px) {
+
+  .hco-section {
+    padding: 40px 5vw 64px;
+  }
+
+  .hco-heading {
+    padding: 45px 0 25px;
+  }
+
+  .hco-heading h2 {
+    font-size: clamp(36px, 8vw, 68px);
+  }
+
+  .hco-grid {
+    grid-template-columns: 1fr;
+
+    gap: 48px;
+  }
+
+  .hco-visual {
+    max-width: 420px;
+
+    margin: 0 auto;
+  }
+
+  .hco-item-description p {
+    max-width: none;
+
+    margin-top: 16px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .hco-section-label {
+    font-size: 9px;
+  }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hco-paper-stack,
+  .hco-paper-front,
+  .hco-paper-back,
+  .hco-dot,
+  .hco-wave {
+    animation: none !important;
+  }
+
+  .hco-dot {
+    opacity: 0.85;
+  }
+
+}

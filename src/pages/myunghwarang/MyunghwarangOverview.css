@@ -1,0 +1,276 @@
+/* ==============================
+   PROJECT OVERVIEW
+============================== */
+
+.mho-section {
+  --mho-purple: #8F55FA;
+
+  box-sizing: border-box;
+  width: 100%;
+
+  padding: 5vw 6vw 7vw;
+
+  background: #ffffff;
+  color: #222222;
+
+  font-family: "Pretendard", sans-serif;
+}
+
+.mho-section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid #dedede;
+
+  color: #777777;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* ==============================
+   INTRO
+============================== */
+
+.mho-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+gap: 3vw;
+
+  align-items: end;
+
+
+  padding: 6vw 0;
+}
+
+.mho-label {
+  display: block;
+
+  color: var(--mho-purple);
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.mho-heading h2 {
+  margin: 24px 0 0;
+
+  font-family: "Paperlogy", sans-serif;
+  font-size: clamp(30px, 3.6vw, 66px);
+  font-weight: 600;
+
+  line-height: 1.3;
+  letter-spacing: -0.045em;
+
+  word-break: keep-all;
+}
+
+.mho-heading h2 em {
+  color: var(--mho-purple);
+  font-style: normal;
+}
+
+.mho-description {
+  padding-bottom: 5px;
+}
+
+.mho-description p {
+  margin: 0 0 20px;
+
+  color: #666666;
+
+  font-size: clamp(15px, 1.1vw, 20px);
+  line-height: 1.8;
+
+  word-break: keep-all;
+}
+
+.mho-description p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==============================
+   CONTENT FRAMEWORK
+============================== */
+
+.mho-framework {
+  padding-top: 24px;
+
+  border-top: 1px solid #dedede;
+}
+
+.mho-framework-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: #777777;
+  font-size: 13px;
+}
+
+.mho-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 3vw;
+
+  margin-top: 4vw;
+}
+
+.mho-step {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+/* ==============================
+   CIRCLE
+============================== */
+
+.mho-circle {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 210px;
+  aspect-ratio: 1 / 1;
+
+  background: #f2eef9;
+
+  border: 1px solid rgba(143, 85, 250, 0.2);
+  border-radius: 50%;
+
+  color: var(--mho-purple);
+
+  animation: mhoActivate 8s ease-in-out infinite;
+  animation-delay: var(--step-delay);
+}
+
+.mho-circle span {
+  font-family: "Paperlogy", sans-serif;
+  font-size: clamp(24px, 2.5vw, 46px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+/* 원 사이의 연결 화살표 */
+
+.mho-step:not(:last-child)::after {
+  content: "→";
+
+  position: absolute;
+
+  top: min(8vw, 94px);
+  right: -2.2vw;
+
+  color: #bcb0d8;
+
+  font-size: 22px;
+  font-weight: 400;
+}
+
+/* ==============================
+   STEP DESCRIPTION
+============================== */
+
+.mho-step-info {
+  margin-top: 28px;
+}
+
+.mho-step-info h3 {
+  margin: 0 0 12px;
+
+  font-family: "Paperlogy", sans-serif;
+  font-size: clamp(18px, 1.3vw, 24px);
+  font-weight: 600;
+}
+
+.mho-step-info p {
+  max-width: 220px;
+
+  margin: 0 auto;
+
+  color: #777777;
+
+  font-size: clamp(14px, 1vw, 17px);
+  line-height: 1.7;
+
+  word-break: keep-all;
+}
+
+/* ==============================
+   AUTO INTERACTION
+============================== */
+
+@keyframes mhoActivate {
+  0%, 25%, 100% {
+    background: #f2eef9;
+    color: var(--mho-purple);
+
+    transform: scale(1);
+  }
+
+  8%, 17% {
+    background: var(--mho-purple);
+    color: #ffffff;
+
+    transform: scale(1.06);
+  }
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+  .mho-section {
+    padding: 50px 6vw 70px;
+  }
+
+  .mho-intro {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+
+    padding: 50px 0;
+  }
+
+  .mho-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 40px 20px;
+
+    margin-top: 40px;
+  }
+
+  .mho-step::after {
+    display: none;
+  }
+
+  .mho-circle {
+    max-width: 150px;
+  }
+
+  .mho-section-label,
+  .mho-framework-header {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mho-circle {
+    animation: none;
+  }
+}

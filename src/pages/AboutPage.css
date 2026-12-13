@@ -1,0 +1,1270 @@
+/* ==============================
+   ABOUT PAGE
+============================== */
+
+.about-page {
+  position: relative;
+
+  width: 100%;
+
+  background: #ffffff;
+  color: #111111;
+
+  text-align: left;
+}
+
+
+/* ==============================
+   MY PERSPECTIVE
+============================== */
+
+.about-perspective {
+  width: 100%;
+
+  padding: 6vw 5vw 5vw;
+}
+
+
+/* ==============================
+   SECTION HEADER
+============================== */
+
+.about-section-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  padding-bottom: 1.5vw;
+
+  border-bottom: 1px solid #b5b5b0;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+
+/* ==============================
+   PERSPECTIVE GRID
+============================== */
+
+.about-perspective-grid {
+  display: grid;
+
+  grid-template-columns: 1.25fr 0.75fr;
+
+  align-items: center;
+
+  gap: 8vw;
+
+  padding: 6vw 0;
+}
+
+.about-perspective-text,
+.about-profile {
+  min-width: 0;
+}
+
+
+/* ==============================
+   INTRODUCTION TYPOGRAPHY
+============================== */
+
+.about-small-label {
+  display: block;
+
+  margin-bottom: 2vw;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+
+  color: #888888;
+}
+
+.about-perspective-title {
+  font-size: clamp(27px, 3.6vw, 70px);
+  font-weight: 600;
+
+  letter-spacing: -0.065em;
+  line-height: 1.35;
+
+  word-break: keep-all;
+
+  color: #111111;
+}
+
+.about-word {
+  display: inline;
+}
+
+
+/* ==============================
+   DESCRIPTION
+============================== */
+
+.about-description {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1vw;
+
+  width: 85%;
+
+  margin-top: 3vw;
+}
+
+.about-description p {
+  font-size: clamp(14px, 1.05vw, 19px);
+
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: -0.025em;
+
+  word-break: keep-all;
+
+  color: #666666;
+}
+
+
+/* ==============================
+   PROFILE IMAGE
+============================== */
+
+.about-profile {
+  width: 100%;
+
+  margin: 0;
+}
+
+.about-profile-visual {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 3 / 4;
+
+  background: #deded8;
+
+  overflow: hidden;
+
+  will-change: clip-path;
+}
+
+.about-profile-placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-profile-placeholder span {
+  font-size: 11px;
+
+  letter-spacing: 0.12em;
+
+  color: #999999;
+}
+
+.about-profile figcaption {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-top: 12px;
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+
+  color: #888888;
+}
+
+
+/* ==============================
+   SECTION FOOTER
+============================== */
+
+.about-section-footer {
+  display: flex;
+
+  justify-content: space-between;
+
+  padding-top: 1.5vw;
+
+  border-top: 1px solid #b5b5b0;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+
+  color: #888888;
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 768px) {
+
+  .about-perspective {
+    padding: 60px 20px;
+  }
+
+  .about-section-header {
+    font-size: 10px;
+    padding-bottom: 15px;
+  }
+
+  .about-perspective-grid {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+
+    padding: 45px 0;
+  }
+
+  .about-small-label {
+    margin-bottom: 20px;
+  }
+
+  .about-perspective-title {
+    font-size: 8vw;
+  }
+
+  .about-description {
+    width: 100%;
+
+    margin-top: 25px;
+
+    gap: 15px;
+  }
+
+  .about-profile {
+    width: 100%;
+  }
+
+  .about-section-footer {
+    font-size: 9px;
+
+    padding-top: 15px;
+
+    gap: 20px;
+  }
+
+}
+
+
+
+
+/* ==============================
+   INTERACTIVE PROFILE
+============================== */
+
+.profile-reconstruction {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  cursor: default;
+
+  overflow: hidden;
+}
+
+.profile-reconstruction canvas {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+
+
+/* ==============================
+   ORIGINAL PROFILE IMAGE
+============================== */
+
+.profile-original-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  z-index: 2;
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+
+
+/* ==============================
+   WHAT I DO
+============================== */
+
+.about-skills {
+  position: relative;
+
+  width: 100%;
+
+  padding: 6vw 5vw;
+
+  background: #ffffff;
+  color: #111111;
+}
+
+
+/* ==============================
+   SKILLS HEADING
+============================== */
+
+.skills-heading {
+  margin-top: 5vw;
+}
+
+.skills-heading > span {
+  display: block;
+
+  margin-bottom: 1.5vw;
+
+  color: #888888;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.skills-heading h2 {
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 7vw;
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  line-height: 0.95;
+}
+
+.skills-heading h2 em {
+  font-family: "Bodoni Moda", Georgia, serif;
+
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.06em;
+}
+
+
+/* ==============================
+   MAGNETIC CONNECTION DIAGRAM
+============================== */
+
+.skill-diagram {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  margin: 4vw 0;
+
+  overflow: hidden;
+
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.skill-circle-outline {
+  fill: #111111;
+  fill-opacity: 0.025;
+
+  stroke: #111111;
+  stroke-width: 1;
+}
+
+.skill-circle text {
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.skill-circle-number {
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 18px;
+
+  fill: #888888;
+}
+
+.skill-circle-title {
+  font-family: "Bodoni Moda", Georgia, serif;
+
+  font-size: 65px;
+  font-weight: 400;
+  font-style: italic;
+
+  letter-spacing: -3px;
+
+  fill: #111111;
+}
+
+.skill-circle-title.is-small {
+  font-size: 49px;
+}
+
+.skill-circle-subtitle {
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 15px;
+
+  letter-spacing: 3px;
+
+  fill: #666666;
+}
+
+
+/* ==============================
+   SKILL DETAILS
+============================== */
+
+.skill-details {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 5vw;
+
+  padding: 3vw 0 5vw;
+
+  border-top: 1px solid #b5b5b5;
+}
+
+.skill-detail-number {
+  display: block;
+
+  margin-bottom: 1vw;
+
+  font-size: 12px;
+  letter-spacing: 0.1em;
+
+  color: #888888;
+}
+
+.skill-detail h3 {
+  margin-bottom: 1.2vw;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(20px, 2vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.skill-detail p {
+  font-size: clamp(14px, 1.05vw, 18px);
+
+  color: #666666;
+
+  line-height: 1.7;
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 768px) {
+
+  .about-skills {
+    padding: 60px 20px;
+  }
+
+  .skills-heading {
+    margin-top: 40px;
+  }
+
+  .skills-heading > span {
+    margin-bottom: 15px;
+
+    font-size: 10px;
+  }
+
+  .skills-heading h2 {
+    font-size: 12vw;
+  }
+
+  .skill-diagram {
+    margin: 35px 0;
+  }
+
+  .skill-details {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+
+    padding: 25px 0 40px;
+  }
+
+  .skill-detail-number {
+    margin-bottom: 10px;
+  }
+
+  .skill-detail h3 {
+    margin-bottom: 10px;
+  }
+}
+
+
+/* ==============================
+   MINIMAL ABOUT INFORMATION
+============================== */
+
+.about-information {
+  display: grid;
+
+  grid-template-columns: 1fr 1.2fr 1fr;
+  grid-template-rows: auto auto 1fr auto auto;
+
+  column-gap: 5vw;
+  align-content: center;
+
+  width: 100%;
+  min-height: 100svh;
+
+  padding: 5vw;
+
+  background: #ffffff;
+  color: #111111;
+}
+
+
+/* 상단 레이블 */
+
+.about-information-header {
+  grid-column: 1 / -1;
+
+  padding-bottom: 1.5vw;
+
+  font-size: 11px;
+}
+
+
+/* 구분선 */
+
+.about-information > .about-info-line {
+  grid-column: 1 / -1;
+
+  display: none;
+
+  height: 1px;
+
+  background: #b5b5b5;
+}
+
+/* 첫 번째 구분선 */
+
+.about-information > .about-info-line:nth-of-type(2) {
+  display: block;
+  grid-row: 2;
+}
+
+/* 마지막 구분선 */
+
+.about-information > .about-info-line:nth-last-child(2) {
+  display: block;
+  grid-row: 4;
+}
+
+
+/* ==============================
+   THREE COLUMN LAYOUT
+============================== */
+
+.about-info-row {
+  display: flex;
+  flex-direction: column;
+
+  grid-row: 3;
+
+  gap: 2.5vw;
+
+  padding: 4vw 0;
+
+  min-width: 0;
+}
+
+.about-info-title {
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(22px, 2vw, 36px);
+  font-weight: 600;
+
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.about-info-content {
+  width: 100%;
+}
+
+
+/* ==============================
+   EXPERIENCE
+============================== */
+
+.about-history-item {
+  padding: 0 0 2vw;
+
+  border: none;
+}
+
+.about-history-item span {
+  margin-bottom: 0.6vw;
+
+  font-size: clamp(11px, 0.8vw, 14px);
+  font-weight: 400;
+
+  color: #888888;
+}
+
+.about-history-item p {
+  font-size: clamp(13px, 1.05vw, 18px);
+  font-weight: 500;
+
+  letter-spacing: -0.035em;
+  line-height: 1.6;
+}
+
+
+/* ==============================
+   WHAT I DO
+============================== */
+
+.about-capability-item {
+  padding: 0 0 1.8vw;
+
+  border: none;
+}
+
+.about-capability-item h3 {
+  margin-bottom: 0.5vw;
+
+  font-size: clamp(10px, 0.7vw, 12px);
+  font-weight: 500;
+
+  letter-spacing: 0.08em;
+
+  color: #888888;
+}
+
+.about-capability-item p {
+  font-size: clamp(13px, 1.05vw, 18px);
+  font-weight: 400;
+
+  letter-spacing: -0.025em;
+  line-height: 1.6;
+}
+
+
+/* ==============================
+   PROJECT MAP
+============================== */
+
+.about-project-row {
+  display: grid;
+
+  grid-template-columns: 22px 1fr;
+
+  gap: 0.3vw 0.8vw;
+
+  padding: 0 0 1.5vw;
+
+  border: none;
+}
+
+.about-project-number {
+  grid-row: 1 / 3;
+
+  padding-top: 3px;
+
+  font-size: 11px;
+
+  color: #888888;
+}
+
+.about-project-row h3 {
+  font-size: clamp(13px, 1.05vw, 18px);
+  font-weight: 500;
+
+  letter-spacing: -0.025em;
+}
+
+.about-project-category {
+  grid-column: 2;
+
+  font-size: clamp(11px, 0.8vw, 14px);
+
+  color: #888888;
+}
+
+
+/* ==============================
+   RESUME BUTTON
+============================== */
+
+.about-resume-area {
+  grid-column: 1 / -1;
+  grid-row: 5;
+
+  padding-top: 1.5vw;
+}
+
+.about-resume-button {
+  gap: 25px;
+
+  padding: 8px 0;
+
+  font-size: 14px;
+
+  border-bottom: none;
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 768px) {
+
+  .about-information {
+    display: flex;
+    flex-direction: column;
+
+    min-height: auto;
+
+    gap: 0;
+
+    padding: 60px 20px;
+  }
+
+  .about-information-header {
+    padding-bottom: 20px;
+
+    font-size: 10px;
+  }
+
+  .about-info-row {
+    gap: 25px;
+
+    padding: 30px 0;
+  }
+
+  .about-info-title {
+    font-size: 28px;
+  }
+
+  .about-history-item,
+  .about-capability-item,
+  .about-project-row {
+    padding-bottom: 20px;
+  }
+
+  .about-history-item span,
+  .about-capability-item h3 {
+    margin-bottom: 6px;
+  }
+
+  .about-project-category {
+    text-align: left;
+  }
+
+  .about-resume-area {
+    padding-top: 20px;
+  }
+}
+
+
+
+/* ==============================
+   RESUME DOWNLOAD BUTTON
+============================== */
+
+.about-resume-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 40px;
+  padding: 15px 25px;
+
+  background: #111111;
+  color: #ffffff;
+
+  border: 1px solid #111111;
+  border-radius: 100px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+.about-resume-button:hover,
+.about-resume-button:focus-visible {
+  background: #ffffff;
+  color: #111111;
+}
+
+.about-resume-button span {
+  display: inline-block;
+
+  font-size: 18px;
+
+  transition: transform 0.4s ease;
+}
+
+.about-resume-button:hover span {
+  transform: translateY(3px);
+}
+
+
+/* ==============================
+   ABOUT TO WORK TRANSITION
+============================== */
+
+.work-transition {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-height: 70svh;
+
+  padding: 0;
+
+  background: #ffffff;
+
+  border: none;
+
+  text-align: left;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  cursor: pointer;
+}
+
+
+/* 마우스를 따라 움직이는 원 */
+
+.work-transition-circle {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 18vw;
+  height: 18vw;
+
+  min-width: 120px;
+  min-height: 120px;
+
+  background: #111111;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  will-change: transform;
+}
+
+
+/* 반전되는 콘텐츠 */
+
+.work-transition-content {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  gap: 5vw;
+
+  width: 100%;
+  min-height: 70svh;
+
+  padding: 3vw 5vw;
+
+  color: #ffffff;
+
+  mix-blend-mode: difference;
+
+  pointer-events: none;
+}
+
+
+/* 상단 정보 */
+
+.work-transition-top {
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+
+/* ==============================
+   TYPOGRAPHY
+============================== */
+
+.work-transition-title {
+  width: 100%;
+}
+
+.work-transition-mask {
+  overflow: hidden;
+
+  padding-bottom: 0.08em;
+}
+
+.work-transition-word {
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 13vw;
+  font-weight: 700;
+
+  letter-spacing: -0.075em;
+  line-height: 0.9;
+}
+
+.work-transition-word.is-serif {
+  font-family: "Bodoni Moda", Georgia, serif;
+
+  font-weight: 400;
+  font-style: italic;
+
+  letter-spacing: -0.06em;
+  line-height: 1.15;
+}
+
+.work-transition-word sup {
+  display: inline-block;
+
+  margin-left: 1.5vw;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 2vw;
+  font-weight: 500;
+  font-style: normal;
+
+  vertical-align: top;
+
+  letter-spacing: -0.03em;
+}
+
+
+/* ==============================
+   BOTTOM INFORMATION
+============================== */
+
+.work-transition-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-top: 1.5vw;
+
+  border-top: 1px solid currentColor;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  letter-spacing: 0.1em;
+}
+
+.work-transition-arrow {
+  font-size: 4vw;
+  font-weight: 400;
+
+  line-height: 1;
+
+  transition: transform 0.5s ease;
+}
+
+.work-transition:hover .work-transition-arrow {
+  transform: translate(6px, -6px);
+}
+
+.work-transition:focus-visible {
+  outline: 2px solid #888888;
+  outline-offset: -4px;
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 768px) {
+
+  .work-transition,
+  .work-transition-content {
+    min-height: 55svh;
+  }
+
+  .work-transition-content {
+    padding: 25px 20px;
+    gap: 40px;
+  }
+
+  .work-transition-word {
+    font-size: 17vw;
+  }
+
+  .work-transition-word sup {
+    font-size: 4vw;
+  }
+
+  .work-transition-top,
+  .work-transition-bottom {
+    font-size: 10px;
+  }
+
+  .work-transition-arrow {
+    font-size: 32px;
+  }
+
+}
+
+
+
+/* ==============================
+   COMPACT WORK TRANSITION
+============================== */
+
+.about-work-link {
+  width: 100%;
+
+  margin-top: 2vw;
+  padding-top: 1.5vw;
+
+  border-top: 1px solid #b5b5b5;
+}
+
+.about-work-link .work-transition {
+  width: 100%;
+  min-height: 0;
+
+  padding: 0;
+}
+
+.about-work-link .work-transition-content {
+  min-height: 0;
+
+  padding: 1vw 0;
+
+  gap: 1.5vw;
+}
+
+
+/* 불필요한 상단 레이블 제거 */
+
+.about-work-link .work-transition-top {
+  display: none;
+}
+
+
+/* 타이포그래피 크기 축소 */
+
+.about-work-link .work-transition-word {
+  font-size: clamp(30px, 4vw, 76px);
+
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+}
+
+.about-work-link .work-transition-word.is-serif {
+  font-size: clamp(34px, 4.5vw, 86px);
+
+  line-height: 1.15;
+}
+
+.about-work-link .work-transition-word sup {
+  font-size: clamp(10px, 1vw, 17px);
+  margin-left: 0.6vw;
+}
+
+
+/* 하단 안내 및 화살표 */
+
+.about-work-link .work-transition-bottom {
+  padding-top: 0.6vw;
+
+  border-top: none;
+
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.about-work-link .work-transition-arrow {
+  font-size: 28px;
+}
+
+
+/* 마우스를 따라다니는 원 */
+
+.about-work-link .work-transition-circle {
+  width: 8vw;
+  height: 8vw;
+
+  min-width: 80px;
+  min-height: 80px;
+}
+
+
+/* 모바일 */
+
+@media (max-width: 768px) {
+
+  .about-work-link {
+    margin-top: 25px;
+    padding-top: 20px;
+  }
+
+  .about-work-link .work-transition-content {
+    gap: 20px;
+    padding: 15px 0;
+  }
+
+  .about-work-link .work-transition-word {
+    font-size: 52px;
+  }
+
+  .about-work-link .work-transition-word.is-serif {
+    font-size: 60px;
+  }
+
+}
+
+
+/* ==============================
+   WORK HOVER CIRCLE FIX
+============================== */
+
+.about-work-link {
+  overflow: visible;
+}
+
+.about-work-link .work-transition {
+  overflow: visible;
+  isolation: isolate;
+  z-index: 20;
+}
+
+.about-work-link .work-transition-content {
+  overflow: visible;
+}
+
+.about-work-link .work-transition-circle {
+  pointer-events: none;
+}
+
+
+
+/* ==============================
+   FULL SCREEN PAGE TRANSITION
+============================== */
+
+.work-transition-overlay {
+  position: fixed;
+  z-index: 999999;
+
+  background: #111111;
+  border-radius: 50%;
+
+  pointer-events: auto;
+
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.work-transition {
+  overflow: visible;
+}
+
+.work-transition-circle {
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+
+
+/* ==============================
+   SELECTED WORKS TYPOGRAPHY
+============================== */
+
+.about-work-link .work-transition-title {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 4vw;
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.about-work-link .work-transition-serif {
+  display: inline-block;
+  font-family: "Bodoni Moda", serif;
+  font-size: 4.6vw;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+}
+
+.about-work-link .work-transition-mask {
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.about-work-link .work-transition-mask sup {
+  font-size: 1vw;
+  font-weight: 500;
+  margin-left: 0.5vw;
+}
+
+.about-work-link .work-transition-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  color: #ffffff;
+  mix-blend-mode: difference;
+}
+
+.about-work-link .work-transition-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2vw;
+}
+
+.about-work-link .work-transition-bottom span:first-child {
+  font-size: 0.7vw;
+  font-weight: 600;
+}
+
+.about-work-link .work-transition-bottom span:last-child {
+  font-size: 1.8vw;
+}

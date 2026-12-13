@@ -1,0 +1,352 @@
+.cote-webdesign-section {
+  position: relative;
+
+  width: 100%;
+
+  background: #ffffff;
+
+  font-family: "Pretendard", sans-serif;
+}
+
+/* IMAGE */
+
+.cote-webdesign-frame {
+  position: relative;
+
+  width: 100%;
+  height: 100svh;
+  min-height: 650px;
+
+  overflow: hidden;
+}
+
+.cote-webdesign-image {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* GRADIENT */
+
+.cote-webdesign-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(20, 16, 12, 0.85) 0%,
+    rgba(20, 16, 12, 0.45) 25%,
+    rgba(20, 16, 12, 0.12) 45%,
+    transparent 80%
+  );
+
+  pointer-events: none;
+}
+
+/* CONTENT */
+
+.cote-webdesign-content {
+  position: absolute;
+  z-index: 2;
+
+  left: 0;
+  bottom: 0;
+
+  box-sizing: border-box;
+
+  width: 100%;
+
+  padding: 0 3vw 4vw;
+
+  color: #fffcea;
+}
+
+.cote-webdesign-label {
+  margin-bottom: 1.6vw;
+
+  color: #ff9c65;
+
+  font-size: clamp(11px, 0.85vw, 16px);
+  font-weight: 500;
+
+  letter-spacing: 0.08em;
+}
+
+/* GRID */
+
+.cote-webdesign-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 3vw;
+
+  width: 65%;
+}
+
+/* GRAPHIC AREA */
+
+.cote-webdesign-visual {
+  display: flex;
+  align-items: center;
+
+  height: clamp(45px, 4.5vw, 86px);
+
+  margin-bottom: 1.8vw;
+}
+
+/* SVG GRAPHICS */
+
+.cote-webdesign-visual svg {
+  display: block;
+
+  width: clamp(120px, 11vw, 220px);
+  height: auto;
+
+  overflow: visible;
+}
+
+/* 01. BRAND COLOR */
+
+.cote-color-left {
+  animation: coteColorLeft 4.5s ease-in-out infinite;
+}
+
+.cote-color-right {
+  animation: coteColorRight 4.5s ease-in-out infinite;
+}
+
+@keyframes coteColorLeft {
+  0%, 15%, 100% {
+    transform: translateX(0);
+  }
+
+  40%, 65% {
+    transform: translateX(-14px);
+  }
+}
+
+@keyframes coteColorRight {
+  0%, 15%, 100% {
+    transform: translateX(0);
+  }
+
+  40%, 65% {
+    transform: translateX(14px);
+  }
+}
+
+/* 02. VISUAL STORYTELLING */
+
+.cote-face {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: coteFace 4.5s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+@keyframes coteFace {
+  0%, 25%, 100% {
+    transform: rotate(0deg);
+  }
+
+  35% {
+    transform: rotate(-10deg);
+  }
+
+  45% {
+    transform: rotate(10deg);
+  }
+
+  55% {
+    transform: rotate(-5deg);
+  }
+
+  65% {
+    transform: rotate(0deg);
+  }
+}
+
+/* BLINK */
+
+.cote-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: coteBlink 4.5s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+@keyframes coteBlink {
+  0%, 47%, 53%, 100% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* 03. GRAPHIC IDENTITY */
+
+.cote-letter {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: coteLetter 4.5s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+@keyframes coteLetter {
+  0%, 15%, 100% {
+    transform: scale(1);
+  }
+
+  40%, 65% {
+    transform: scale(1.12);
+  }
+}
+
+/* PINK CIRCLE */
+
+.cote-shape-circle {
+  animation: coteShapeCircle 4.5s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+@keyframes coteShapeCircle {
+  0%, 15%, 100% {
+    transform: translate(0, 0);
+  }
+
+  30% {
+    transform: translate(9px, 15.5px);
+  }
+
+  45%, 65% {
+    transform: translate(0, 31px);
+  }
+
+  80% {
+    transform: translate(9px, 15.5px);
+  }
+}
+
+/* ORANGE SQUARE */
+
+.cote-shape-square {
+  animation: coteShapeSquare 4.5s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+@keyframes coteShapeSquare {
+  0%, 15%, 100% {
+    transform: translate(0, 0);
+  }
+
+  30% {
+    transform: translate(-9px, -15.5px);
+  }
+
+  45%, 65% {
+    transform: translate(0, -31px);
+  }
+
+  80% {
+    transform: translate(-9px, -15.5px);
+  }
+}
+
+/* PAUSE OUTSIDE VIEWPORT */
+
+.cote-webdesign-grid:not(.is-visible)
+.cote-webdesign-visual svg * {
+  animation-play-state: paused;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .cote-color-left,
+  .cote-color-right,
+  .cote-face,
+  .cote-eye,
+  .cote-letter,
+  .cote-shape-circle,
+  .cote-shape-square {
+    animation: none;
+  }
+}
+/* TEXT */
+
+.cote-webdesign-info h3 {
+  margin: 0 0 10px;
+
+  color: #fffcea;
+
+  font-size: clamp(20px, 1.85vw, 35px);
+  font-weight: 600;
+
+  letter-spacing: -0.04em;
+}
+
+.cote-webdesign-info p {
+  margin: 0;
+
+  color: rgba(255, 252, 234, 0.9);
+
+  font-size: clamp(13px, 0.95vw, 18px);
+  font-weight: 400;
+
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .cote-webdesign-content {
+    padding: 0 5vw 40px;
+  }
+
+  .cote-webdesign-label {
+    margin-bottom: 25px;
+  }
+
+  .cote-webdesign-grid {
+    width: 100%;
+
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+  }
+
+  .cote-webdesign-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+
+    align-items: center;
+
+    gap: 15px;
+  }
+
+  .cote-webdesign-visual {
+    height: auto;
+    margin-bottom: 0;
+  }
+
+  .cote-webdesign-info h3 {
+    margin-bottom: 5px;
+  }
+
+  .cote-webdesign-circle + .cote-webdesign-circle {
+    margin-left: -8px;
+  }
+}

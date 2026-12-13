@@ -1,0 +1,1390 @@
+/* ==============================
+   BRAND GOODS
+============================== */
+
+.ng-section {
+  box-sizing: border-box;
+
+  width: 100%;
+  padding: 5vw 5vw 8vw;
+
+  background: #ffffff;
+  color: #191938;
+}
+
+.ng-section .nomero-v2-section-label {
+  color: #191938;
+  border-bottom-color: rgba(25, 25, 56, 0.2);
+}
+
+
+/* ==============================
+   INTRO
+============================== */
+
+.ng-intro {
+  margin: 4vw 0 5vw;
+}
+
+.ng-intro h3 {
+  margin: 0;
+
+  font-size: clamp(22px, 2vw, 38px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.045em;
+}
+
+
+/* ==============================
+   SHOWCASE
+============================== */
+
+.ng-showcase {
+  width: 100%;
+
+  background: transparent;
+}
+
+.ng-showcase-header,
+.ng-showcase-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.ng-showcase-header {
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid rgba(25, 25, 56, 0.2);
+}
+
+.ng-showcase-footer {
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(25, 25, 56, 0.2);
+}
+
+
+/* ==============================
+   EDITORIAL LAYOUT
+============================== */
+
+.ng-showcase-layout {
+  position: relative;
+
+  width: 100%;
+  height: clamp(570px, 46vw, 880px);
+
+  isolation: isolate;
+
+  overflow: hidden;
+}
+
+
+/* ==============================
+   BACKGROUND TYPOGRAPHY
+============================== */
+
+.ng-background-type {
+  position: absolute;
+
+  top: 47%;
+  left: 50%;
+
+  width: max-content;
+
+  transform: translate(-50%, -50%);
+
+  font-size: 23vw;
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.065em;
+
+  white-space: nowrap;
+
+  opacity: 0.12;
+
+  pointer-events: none;
+  user-select: none;
+
+  z-index: 0;
+
+  transition:
+  color 0.65s ease,
+  opacity 0.65s ease;
+}
+
+
+/* ==============================
+   THREE.JS VIEWER
+============================== */
+
+.ng-3d-viewer {
+  position: absolute;
+
+  top: 0;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 72%;
+  height: 100%;
+
+  z-index: 1;
+}
+
+.ng-section .nomero-tote-canvas {
+  width: 100%;
+  height: 100%;
+
+  background: transparent;
+}
+
+.ng-section .nomero-tote-canvas canvas {
+  display: block;
+
+  cursor: grab;
+}
+
+.ng-section .nomero-tote-canvas canvas:active {
+  cursor: grabbing;
+}
+
+.ng-viewer-guide {
+  position: absolute;
+
+  bottom: 24px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  color: #7d7d93;
+
+  font-size: 12px;
+  white-space: nowrap;
+
+  pointer-events: none;
+}
+
+
+/* ==============================
+   COLOR CONTROLS
+============================== */
+
+.ng-product-info {
+  position: absolute;
+
+  left: 0;
+  bottom: 2.5vw;
+
+  z-index: 3;
+}
+
+.ng-color-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.ng-color-info > span {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+
+  color: #7d7d93;
+}
+
+
+/* 컬러 이름 전환 */
+
+.ng-color-name {
+  overflow: hidden;
+}
+
+.ng-color-name strong {
+  display: block;
+
+  font-size: 18px;
+  font-weight: 500;
+
+  animation: ng-name-enter 0.4s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ng-name-enter {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+/* ==============================
+   COLOR SWATCHES
+============================== */
+
+.ng-color-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 16px;
+}
+
+.ng-color-option {
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  padding: 4px;
+
+  border: 1px solid transparent;
+  border-radius: 50%;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ng-color-option:hover {
+  transform: translateY(-3px);
+}
+
+.ng-color-option.is-active {
+  border-color: #191938;
+}
+
+.ng-color-option:focus-visible {
+  outline: 2px solid #191938;
+  outline-offset: 3px;
+}
+
+.ng-color-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+}
+
+.ng-color-dot {
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+}
+
+
+/* ==============================
+   ANIMATED COLOR COUNTER
+============================== */
+
+.ng-color-counter {
+  position: absolute;
+
+  right: 0;
+  bottom: 2.5vw;
+
+  display: flex;
+  align-items: baseline;
+
+  gap: 6px;
+
+  z-index: 3;
+
+  font-size: clamp(46px, 5vw, 96px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.07em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.ng-counter-window {
+  height: 1em;
+
+  overflow: hidden;
+}
+
+.ng-counter-track {
+  display: flex;
+  flex-direction: column;
+
+  transition: transform 0.65s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ng-counter-track > span {
+  display: block;
+
+  height: 1em;
+  line-height: 1em;
+
+  flex-shrink: 0;
+}
+
+.ng-counter-total {
+  font-size: 0.32em;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+
+  opacity: 0.35;
+}
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1024px) {
+
+  .ng-showcase-layout {
+    height: auto;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+
+    row-gap: 24px;
+
+    padding-bottom: 28px;
+  }
+
+  .ng-background-type {
+    top: 0;
+
+    height: 520px;
+
+    display: flex;
+    align-items: center;
+
+    transform: translateX(-50%);
+  }
+
+  .ng-3d-viewer {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    transform: none;
+
+    grid-column: 1 / -1;
+
+    width: 100%;
+    height: 520px;
+  }
+
+  .ng-product-info {
+    position: relative;
+
+    bottom: auto;
+    left: auto;
+  }
+
+  .ng-color-counter {
+    position: relative;
+
+    bottom: auto;
+    right: auto;
+
+    align-self: end;
+    justify-self: end;
+  }
+
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+
+  .ng-section {
+    padding: 40px 5vw 64px;
+  }
+
+  .ng-intro {
+    margin: 30px 0 40px;
+  }
+
+  .ng-showcase-layout {
+    row-gap: 12px;
+    padding-bottom: 24px;
+  }
+
+  .ng-background-type {
+    height: clamp(320px, 90vw, 480px);
+
+    font-size: 16vw;
+  }
+
+  .ng-3d-viewer {
+    height: clamp(320px, 90vw, 480px);
+  }
+
+  .ng-viewer-guide {
+    bottom: 8px;
+
+    font-size: 10px;
+  }
+
+  .ng-color-options {
+    gap: 4px;
+
+    margin-top: 10px;
+  }
+
+  .ng-color-option {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ng-color-info > span {
+    font-size: 9px;
+  }
+
+  .ng-color-name strong {
+    font-size: 15px;
+  }
+
+  .ng-color-counter {
+    font-size: 36px;
+  }
+
+  .ng-showcase-header,
+  .ng-showcase-footer {
+    font-size: 10px;
+  }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ng-background-type,
+  .ng-counter-track,
+  .ng-color-option {
+    transition: none;
+  }
+
+  .ng-color-name strong {
+    animation: none;
+  }
+
+}
+
+
+/* ==============================
+   BOTTLE SHOWCASE
+============================== */
+
+.ng-bottle-showcase {
+  width: 100%;
+
+  margin-top: 7vw;
+}
+
+.ng-bottle-viewer {
+  position: relative;
+
+  width: 100%;
+  height: clamp(500px, 45vw, 820px);
+
+  background: #ffffff;
+}
+
+.nomero-bottle-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.nomero-bottle-canvas canvas {
+  display: block;
+
+  cursor: grab;
+}
+
+.nomero-bottle-canvas canvas:active {
+  cursor: grabbing;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .ng-bottle-showcase {
+    margin-top: 60px;
+  }
+
+  .ng-bottle-viewer {
+    height: 440px;
+  }
+
+}
+
+
+/* ==============================
+   BOTTLE WATER CONTROL
+============================== */
+
+.nomero-bottle-canvas {
+  position: relative;
+}
+
+.ng-water-control {
+  position: absolute;
+
+  left: 4%;
+  bottom: 6%;
+
+  width: clamp(160px, 15vw, 280px);
+
+  color: #ffffff;
+  z-index: 5;
+}
+
+.ng-water-label {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.ng-water-label > span {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+}
+
+.ng-water-label strong {
+  color: #c8e35f;
+
+  font-size: clamp(26px, 3vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+/* 슬라이더 */
+
+.ng-water-control input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 100%;
+  height: 3px;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    to right,
+    #c8e35f 0%,
+    #c8e35f var(--water-level),
+    rgba(255, 255, 255, 0.2) var(--water-level),
+    rgba(255, 255, 255, 0.2) 100%
+  );
+
+  cursor: pointer;
+}
+
+/* Chrome / Safari */
+
+.ng-water-control input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 13px;
+  height: 13px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #c8e35f;
+
+  cursor: grab;
+}
+
+/* Firefox */
+
+.ng-water-control input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #c8e35f;
+
+  cursor: grab;
+}
+
+.ng-water-range {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 12px;
+
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  opacity: 0.45;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .ng-water-control {
+    left: 6%;
+    bottom: 5%;
+
+    width: 36%;
+  }
+
+  .ng-water-label {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .ng-water-label strong {
+    font-size: 28px;
+  }
+}
+
+/* ==============================
+   BOTTLE — EDITORIAL SHOWCASE
+============================== */
+
+.ng-bottle-viewer {
+  height: auto;
+  background: #191938;
+}
+
+.ng-bottle-viewer .nomero-bottle-canvas {
+  position: relative;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.5fr)
+    minmax(0, 0.8fr);
+
+  grid-template-rows: 1fr auto;
+
+  align-items: center;
+
+  width: 100%;
+  height: auto;
+
+  padding: 4vw 3.5vw;
+
+  box-sizing: border-box;
+
+  background: #191938;
+  color: #ffffff;
+}
+
+
+/* ==============================
+   LEFT — DESIGN STORY
+============================== */
+
+.ng-bottle-story {
+  position: relative;
+
+  grid-column: 1;
+  grid-row: 1;
+
+  z-index: 2;
+
+  min-width: 0;
+  padding-right: 1vw;
+}
+
+.ng-bottle-category {
+  display: block;
+
+  margin-bottom: 26px;
+
+  color: #a1a1b2;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.ng-bottle-story h3 {
+  margin: 0 0 36px;
+
+  color: #ffffff;
+
+  font-size: clamp(38px, 4.3vw, 90px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.ng-bottle-story h3 em {
+  color: #c8e35f;
+  font-style: normal;
+}
+
+.ng-bottle-story p {
+  max-width: 320px;
+
+  margin: 0 0 18px;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: clamp(13px, 0.95vw, 17px);
+  line-height: 1.85;
+
+  word-break: keep-all;
+}
+
+
+/* ==============================
+   CENTER — 3D PRODUCT
+============================== */
+
+.ng-bottle-stage {
+  position: relative;
+
+  grid-column: 2;
+  grid-row: 1 / 3;
+
+  width: 100%;
+  height: clamp(530px, 46vw, 820px);
+
+  min-width: 0;
+}
+
+.ng-bottle-stage canvas {
+  display: block;
+
+  cursor: grab;
+}
+
+.ng-bottle-stage canvas:active {
+  cursor: grabbing;
+}
+
+.ng-bottle-guide {
+  position: absolute;
+
+  bottom: 12px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 7px;
+
+  color: rgba(255, 255, 255, 0.45);
+
+  font-size: 11px;
+  white-space: nowrap;
+
+  pointer-events: none;
+}
+
+
+/* ==============================
+   RIGHT — DESIGN DETAILS
+============================== */
+
+.ng-bottle-details {
+  grid-column: 3;
+  grid-row: 1 / 3;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: clamp(40px, 6vw, 110px);
+
+  min-width: 0;
+}
+
+.ng-bottle-detail {
+  position: relative;
+
+  padding-left: 18px;
+
+  border-left: 1px solid
+    rgba(255, 255, 255, 0.25);
+}
+
+.ng-bottle-detail::before {
+  content: "";
+
+  position: absolute;
+
+  left: -3px;
+  top: 0;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #c8e35f;
+}
+
+.ng-bottle-detail h4 {
+  margin: 0 0 10px;
+
+  color: #ffffff;
+
+  font-size: clamp(14px, 1.2vw, 22px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.ng-bottle-detail p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.5);
+
+  font-size: clamp(11px, 0.85vw, 15px);
+  line-height: 1.7;
+
+  word-break: keep-all;
+}
+
+
+/* ==============================
+   WATER CONTROL
+============================== */
+
+.ng-bottle-viewer .ng-water-control {
+  position: relative;
+
+  grid-column: 1;
+  grid-row: 2;
+
+  left: auto;
+  bottom: auto;
+
+  align-self: end;
+
+  width: 100%;
+  max-width: 250px;
+
+  margin-bottom: 20px;
+
+  z-index: 3;
+}
+
+.ng-bottle-viewer .ng-water-label strong {
+  font-size: clamp(24px, 2.4vw, 42px);
+
+  font-weight: 500;
+  letter-spacing: -0.04em;
+
+  color: #c8e35f;
+}
+
+.ng-bottle-viewer .ng-water-control input {
+  width: 100%;
+}
+
+
+/* ==============================
+   TABLET & MOBILE
+============================== */
+
+@media (max-width: 1024px) {
+
+  .ng-bottle-viewer .nomero-bottle-canvas {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1.4fr);
+
+    grid-template-rows: auto auto auto;
+
+    padding: 40px 30px;
+  }
+
+  .ng-bottle-story {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ng-bottle-stage {
+    grid-column: 2;
+    grid-row: 1 / 3;
+
+    height: 560px;
+  }
+
+  .ng-bottle-viewer .ng-water-control {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .ng-bottle-details {
+    grid-column: 1 / 3;
+    grid-row: 3;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin-top: 40px;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .ng-bottle-viewer .nomero-bottle-canvas {
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+
+    padding: 32px 24px;
+
+    gap: 32px;
+  }
+
+  .ng-bottle-story h3 {
+    font-size: clamp(42px, 12vw, 60px);
+
+    margin-bottom: 24px;
+  }
+
+  .ng-bottle-story p {
+    max-width: none;
+  }
+
+  .ng-bottle-stage {
+    height: clamp(340px, 110vw, 480px);
+  }
+
+  .ng-bottle-details {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+
+    margin-top: 0;
+  }
+
+  .ng-bottle-viewer .ng-water-control {
+    order: 3;
+
+    width: 100%;
+    max-width: none;
+
+    margin-bottom: 0;
+  }
+
+}
+
+
+
+/* BOTTLE — FINAL DETAIL */
+
+.ng-bottle-story p {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.9;
+}
+
+.ng-bottle-category {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ng-bottle-detail p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ng-bottle-guide {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* 물 조절 UI */
+
+.ng-bottle-viewer .ng-water-control {
+  max-width: 210px;
+}
+
+.ng-bottle-viewer .ng-water-label strong {
+  font-size: clamp(24px, 2vw, 36px);
+}
+
+@media (max-width: 600px) {
+  .ng-bottle-viewer .ng-water-control {
+    max-width: none;
+  }
+}
+
+
+/* ==============================
+   BOTTLE — DETAIL MARKERS
+============================== */
+
+.ng-bottle-marker {
+  position: relative;
+
+  display: block;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #c8e35f;
+
+  pointer-events: none;
+}
+
+.ng-bottle-marker::after {
+  content: "";
+
+  position: absolute;
+
+  inset: -5px;
+
+  border: 1px solid rgba(200, 227, 95, 0.4);
+
+  border-radius: 50%;
+}
+
+@media (max-width: 1024px) {
+  .ng-bottle-marker {
+    display: none;
+  }
+}
+
+
+
+/* ==============================
+   BOTTLE — DYNAMIC DETAIL LINES
+============================== */
+
+.ng-bottle-detail-lines {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  z-index: 3;
+}
+
+.ng-bottle-detail-lines path {
+  fill: none;
+
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 0.8px;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ng-bottle-details {
+  position: relative;
+  z-index: 4;
+}
+
+@media (max-width: 1024px) {
+  .ng-bottle-detail-lines {
+    display: none;
+  }
+}
+
+
+
+/* ==============================
+   BOTTLE — FULL WIDTH SECTION
+============================== */
+
+.ng-bottle-showcase {
+  position: relative;
+
+  box-sizing: border-box;
+
+  width: calc(100% + 10vw);
+  max-width: none;
+
+  margin-left: -5vw;
+  margin-right: -5vw;
+  margin-bottom: -8vw;
+
+  padding: 5vw 5vw 6vw;
+
+  background: #191938;
+  color: #ffffff;
+}
+
+
+/* 상단 섹션 라벨 */
+
+.ng-bottle-showcase .ng-showcase-header {
+  color: #ffffff;
+
+  border-bottom: 1px solid
+    rgba(255, 255, 255, 0.2);
+}
+
+
+/* 기존 내부 박스 제거 */
+
+.ng-bottle-viewer {
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  padding: 0;
+}
+
+
+/* 내부 여백 정리 */
+
+.ng-bottle-viewer .nomero-bottle-canvas {
+  background: transparent;
+
+  padding: 3vw 0 1vw;
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 1024px) {
+
+  .ng-bottle-showcase {
+    padding: 50px 5vw;
+  }
+
+  .ng-bottle-viewer .nomero-bottle-canvas {
+    padding: 30px 0 0;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .ng-bottle-showcase {
+    margin-bottom: -64px;
+
+    padding: 40px 5vw;
+  }
+
+  .ng-bottle-viewer .nomero-bottle-canvas {
+    padding: 36px 0 0;
+  }
+
+}
+
+
+
+/* ==============================
+   BOTTLE — LID CONTROL
+============================== */
+
+.ng-cap-toggle {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  margin-top: 24px;
+  padding: 12px 18px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.3);
+
+  border-radius: 50px;
+
+  background: transparent;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.ng-cap-toggle:hover {
+  background: #c8e35f;
+  color: #191938;
+
+  border-color: #c8e35f;
+}
+
+.ng-cap-toggle:focus-visible {
+  outline: 2px solid #c8e35f;
+  outline-offset: 4px;
+}
+
+.ng-cap-toggle span:last-child {
+  font-size: 18px;
+}
+
+
+
+/* ==============================
+   TOTE BAG — DESIGN INTRODUCTION
+============================== */
+
+.ng-intro {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 0.8fr);
+
+  align-items: end;
+
+  gap: 6vw;
+
+  margin-top: 5vw;
+  margin-bottom: 4.5vw;
+}
+
+.ng-intro h2.ng-intro-title {
+  margin: 0;
+
+  color: #191938;
+
+  font-size: clamp(48px, 6.5vw, 130px);
+
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.ng-intro-title em {
+  color: #d70d20;
+
+  font-style: normal;
+}
+
+.ng-intro-description {
+  max-width: 470px;
+
+  padding-bottom: clamp(10px, 1.5vw, 30px);
+}
+
+.ng-intro-description p {
+  margin: 0;
+
+  color: rgba(25, 25, 56, 0.75);
+
+  font-size: clamp(14px, 1.05vw, 19px);
+
+  line-height: 1.6;
+
+  word-break: keep-all;
+}
+
+.ng-intro-description p + p {
+  margin-top: 18px;
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 1024px) {
+
+  .ng-intro {
+    gap: 4vw;
+  }
+
+  .ng-intro h2.ng-intro-title {
+    font-size: clamp(42px, 7vw, 100px);
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .ng-intro {
+    grid-template-columns: 1fr;
+
+    gap: 28px;
+
+    margin-top: 40px;
+    margin-bottom: 40px;
+  }
+
+  .ng-intro h2.ng-intro-title {
+    font-size: clamp(46px, 10vw, 76px);
+  }
+
+  .ng-intro-description {
+    max-width: none;
+
+    padding-bottom: 0;
+  }
+
+  .ng-intro-description p + p {
+    margin-top: 14px;
+  }
+
+}

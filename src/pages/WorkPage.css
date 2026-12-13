@@ -1,0 +1,690 @@
+/* ==============================
+   WORK INDEX
+============================== */
+
+.work-index {
+  width: 100%;
+  height: auto;
+  min-height: 100svh;
+
+  padding: clamp(24px, 2vw, 40px) 3vw;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #111111;
+  color: #f5f5f5;
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+
+/* ==============================
+   HEADER
+============================== */
+
+.work-index-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-bottom: clamp(16px, 1.4vw, 28px);
+
+  border-bottom: 1px solid #383838;
+
+  font-size: clamp(12px, 0.85vw, 18px);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.work-index-nav {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+}
+
+.work-index-nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* ==============================
+   HEADING
+============================== */
+
+.work-index-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  padding: clamp(24px, 2vw, 40px) 0;
+}
+
+.work-index-label {
+  margin-bottom: 0.5vw;
+
+  font-size: clamp(10px, 0.7vw, 14px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+
+  color: #999999;
+}
+
+.work-index-title-mask {
+  overflow: hidden;
+}
+
+.work-index-title {
+  margin: 0;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(36px, 4.5vw, 90px);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 1.1;
+}
+
+.work-index-title em {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.work-index-count {
+  font-size: clamp(11px, 0.85vw, 16px);
+  color: #999999;
+  white-space: nowrap;
+}
+
+
+/* ==============================
+   PROJECT GRID
+============================== */
+
+.work-index-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto;
+
+  width: 100%;
+  height: auto;
+
+  column-gap: clamp(16px, 1.5vw, 30px);
+  row-gap: clamp(24px, 2vw, 40px);
+
+  margin: 0 auto;
+}
+
+
+/* ==============================
+   PROJECT CARD
+============================== */
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: auto;
+  min-width: 0;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  color: inherit;
+
+  text-align: left;
+  font-family: inherit;
+
+  cursor: pointer;
+}
+
+.work-card-image {
+  position: relative;
+
+  flex: none;
+
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+
+  overflow: hidden;
+
+  background: #252525;
+}
+
+.work-card-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  user-select: none;
+}
+
+
+/* ==============================
+   PROJECT INFORMATION
+============================== */
+
+.work-card-info {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  flex-shrink: 0;
+
+  width: 100%;
+  padding: clamp(10px, 0.8vw, 16px) 0;
+
+  box-sizing: border-box;
+}
+
+.work-card-name {
+  display: flex;
+  align-items: center;
+
+  gap: 0.8vw;
+}
+
+.work-card-number {
+  font-size: clamp(11px, 0.75vw, 15px);
+  color: #888888;
+}
+
+.work-card-name h2 {
+  margin: 0;
+
+  font-size: clamp(15px, 1.2vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.work-card-category {
+  margin-left: auto;
+
+  font-size: clamp(11px, 0.8vw, 16px);
+  color: #999999;
+}
+
+.work-card-arrow {
+  flex-shrink: 0;
+
+  font-size: clamp(18px, 1.3vw, 26px);
+  line-height: 1;
+
+  transition: transform 0.4s ease;
+}
+
+.work-card:hover .work-card-arrow {
+  transform: translate(3px, -3px);
+}
+
+.work-card:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 4px;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+.work-index-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: auto;
+  padding-top: 20px;
+
+  border-top: 1px solid #383838;
+
+  font-size: clamp(10px, 0.7vw, 14px);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+
+  color: #999999;
+}
+
+.work-index-grid {
+  margin-bottom: clamp(24px, 2vw, 40px);
+}
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1024px) {
+
+  .work-index {
+    padding: 24px 4vw;
+  }
+
+  .work-index-grid {
+    gap: 24px 16px;
+  }
+
+  .work-card-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 12px;
+  }
+
+  .work-card-category {
+    grid-column: 1;
+    grid-row: 2;
+    margin-left: 0;
+  }
+
+  .work-card-arrow {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+
+  .work-index {
+    padding: 24px 20px;
+  }
+
+  .work-index-header {
+    font-size: 12px;
+  }
+
+  .work-index-nav {
+    gap: 20px;
+  }
+
+  .work-index-heading {
+    padding: 32px 0;
+  }
+
+  .work-index-title {
+    font-size: clamp(30px, 8vw, 46px);
+  }
+
+  .work-index-count {
+    font-size: 10px;
+  }
+
+  .work-index-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .work-card-name {
+    gap: 10px;
+  }
+
+  .work-card-name h2 {
+    font-size: 18px;
+  }
+
+  .work-card-category {
+    font-size: 12px;
+  }
+
+  .work-card-arrow {
+    font-size: 22px;
+  }
+
+  .work-index-footer {
+    font-size: 9px;
+  }
+}
+
+
+
+
+/* ==============================
+   PROJECT IMAGE OVERLAY
+============================== */
+
+.work-card {
+  position: relative;
+  isolation: isolate;
+}
+
+
+/* 이미지 어둡게 처리 */
+
+.work-card-image::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.1) 10%,
+    rgba(0, 0, 0, 0.823) 100%
+  );
+
+  pointer-events: none;
+}
+
+
+/* 이미지 위 프로젝트 정보 */
+
+.work-card-info {
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  padding: clamp(16px, 2vw, 38px);
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+
+  gap: 6px 16px;
+
+  z-index: 2;
+
+  color: #ffffff;
+}
+
+
+/* 프로젝트 번호 및 이름 */
+
+.work-card-name {
+  grid-column: 1;
+  grid-row: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 8px;
+}
+
+.work-card-number {
+  font-size: clamp(11px, 0.85vw, 16px);
+  font-weight: 400;
+
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.work-card-name h2 {
+  font-size: clamp(22px, 2.3vw, 46px);
+  font-weight: 600;
+  line-height: 1.1;
+
+  letter-spacing: -0.04em;
+
+  color: #ffffff;
+}
+
+
+/* 프로젝트 카테고리 */
+
+.work-card-category {
+  grid-column: 1;
+  grid-row: 2;
+
+  margin-left: 0;
+
+  font-size: clamp(11px, 0.85vw, 16px);
+  font-weight: 400;
+
+  color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* 오른쪽 화살표 */
+
+.work-card-arrow {
+  grid-column: 2;
+  grid-row: 1 / 3;
+
+  align-self: end;
+
+  font-size: clamp(22px, 2vw, 40px);
+
+  color: #ffffff;
+}
+
+
+/* 모바일 */
+
+@media (max-width: 600px) {
+
+  .work-card-info {
+    padding: 16px;
+    gap: 4px 12px;
+  }
+
+  .work-card-name {
+    gap: 4px;
+  }
+
+  .work-card-name h2 {
+    font-size: 24px;
+  }
+
+  .work-card-category {
+    font-size: 12px;
+  }
+
+  .work-card-arrow {
+    font-size: 26px;
+  }
+}
+
+
+
+/* ==============================
+   WEBGL FLUID IMAGE
+============================== */
+
+.fluid-image {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+}
+
+.fluid-image > img {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  user-select: none;
+}
+
+.fluid-image-canvas {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+.work-card-image::after {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.work-card-info {
+  pointer-events: none;
+  z-index: 2;
+}
+
+
+
+/* ==============================
+   SPATIAL GALLERY
+============================== */
+
+.work-index-grid {
+  isolation: isolate;
+}
+
+.work-card {
+  position: relative;
+
+  perspective: 1200px;
+
+  overflow: visible;
+
+  transition:
+    opacity 0.65s ease,
+    filter 0.65s ease;
+}
+
+
+/* 3D 움직임 전용 영역 */
+
+.work-card-surface {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  transform-style: preserve-3d;
+}
+
+
+/* 이미지 비율 유지 */
+
+.work-card-surface .work-card-image {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* 프로젝트 정보 */
+
+.work-card-surface .work-card-info {
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+
+  z-index: 2;
+}
+
+
+/* ==============================
+   ACTIVE PROJECT
+============================== */
+
+.work-index-grid.is-interacting
+.work-card:not(.is-active) {
+  opacity: 0.7;
+  filter: brightness(0.85);
+}
+
+.work-card.is-active {
+  z-index: 5;
+
+  opacity: 1;
+}
+
+
+/* ==============================
+   MOBILE & ACCESSIBILITY
+============================== */
+
+@media (hover: none),
+(prefers-reduced-motion: reduce) {
+
+  .work-card {
+    perspective: none;
+  }
+
+  .work-card-surface {
+    transform: none;
+  }
+
+  .work-index-grid.is-interacting
+  .work-card:not(.is-active) {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+
+
+
+/* ==============================
+   PROJECT PAGE TRANSITION
+============================== */
+
+.project-transition-overlay {
+  position: fixed;
+
+  z-index: 999999;
+
+  overflow: hidden;
+
+  background: #111111;
+
+  pointer-events: auto;
+
+  will-change:
+    width,
+    height,
+    top,
+    left;
+}
+
+.project-transition-overlay img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  user-select: none;
+}
+
+
+.work-index-logo {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.work-index-logo:hover {
+  opacity: 0.7;
+}

@@ -1,0 +1,285 @@
+/* ==============================
+   HARA KENYA — COVER
+============================== */
+
+.hc-cover {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 100svh;
+
+  padding: 110px 5vw 40px;
+
+  background: #ffffff;
+
+  overflow: hidden;
+
+  isolation: isolate;
+}
+
+
+/* ==============================
+   INFORMATION LAYER
+============================== */
+
+.hc-information {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+  user-select: none;
+
+  overflow: hidden;
+
+  z-index: 0;
+}
+
+.hc-word {
+  position: absolute;
+
+  display: block;
+
+  color: #171717;
+
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.06em;
+
+  white-space: nowrap;
+
+  opacity: 0;
+
+  transform: translate(-50%, -50%);
+}
+
+
+/* ==============================
+   TOP INFORMATION
+============================== */
+
+.hc-top {
+  position: relative;
+
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  color: #777777;
+
+  font-size: 11px;
+  letter-spacing: 0.06em;
+
+  z-index: 2;
+}
+
+
+/* ==============================
+   MAIN TYPOGRAPHY
+============================== */
+
+.hc-main {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  padding: 8vw 0;
+
+  z-index: 1;
+}
+
+.hc-title {
+  margin: 0;
+
+  color: #171717;
+
+  font-size: clamp(42px, 7.4vw, 150px);
+
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.hc-title-mask {
+  display: block;
+
+  overflow: hidden;
+
+  padding-bottom: 0.08em;
+
+  margin-bottom: -0.08em;
+}
+
+.hc-title-line {
+  display: block;
+}
+
+
+/* DESIGNER NAME */
+
+.hc-name {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+
+  margin-top: 40px;
+
+  color: #777777;
+
+  font-size: clamp(11px, 1vw, 16px);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+}
+
+.hc-japanese {
+  font-family:
+    "BIZ UDMincho",
+    serif;
+
+  font-size: 1.2em;
+
+  letter-spacing: 0.14em;
+}
+
+
+/* ==============================
+   BOTTOM INFORMATION
+============================== */
+
+.hc-bottom {
+  position: relative;
+
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  color: #777777;
+
+  font-size: 11px;
+  letter-spacing: 0.06em;
+
+  z-index: 2;
+}
+
+.hc-scroll {
+  color: #171717;
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+
+  .hc-cover {
+    padding: 85px 5vw 25px;
+  }
+
+  .hc-main {
+    padding: 60px 0;
+  }
+
+  .hc-title {
+    font-size: clamp(32px, 8.4vw, 58px);
+  }
+
+  .hc-name {
+    gap: 12px;
+
+    margin-top: 28px;
+  }
+
+  .hc-top,
+  .hc-bottom {
+    font-size: 9px;
+    letter-spacing: 0.02em;
+  }
+
+}
+
+
+
+/* ==============================
+   HARA — SENSORY TYPOGRAPHY
+============================== */
+
+.hc-title {
+  position: relative;
+
+  font-weight: 500;
+}
+
+.hc-title-light {
+  --light-x: 0px;
+  --light-y: 0px;
+
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  font: inherit;
+
+  line-height: inherit;
+  letter-spacing: inherit;
+
+  text-align: center;
+
+  background: radial-gradient(
+  circle 260px
+  at var(--light-x) var(--light-y),
+
+  #e5e5e2 0%,
+  #b5b5b2 25%,
+  rgba(145, 145, 142, 0.8) 50%,
+  rgba(90, 90, 88, 0.3) 75%,
+  transparent 100%
+);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+
+/* 모바일에서는 효과 비활성화 */
+
+@media (hover: none),
+       (pointer: coarse),
+       (prefers-reduced-motion: reduce) {
+
+  .hc-title-light {
+    display: none;
+  }
+
+}

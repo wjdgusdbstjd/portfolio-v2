@@ -1,0 +1,2366 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
+
+@font-face {
+  font-family: "Paperlogy";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2")
+    format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+
+/* ==============================
+   NOMERO V2
+============================== */
+
+.nomero-v2-page {
+  --nomero-navy: #191938;
+  --nomero-lime: #c8e35f;
+  --nomero-red: #d70d20;
+
+  width: 100%;
+  min-height: 100svh;
+
+  background: #ffffff;
+  color: var(--nomero-navy);
+}
+
+.nomero-v2-page * {
+  box-sizing: border-box;
+}
+
+
+/* ==============================
+   00. COVER
+============================== */
+
+.nomero-v2-cover {
+  position: relative;
+
+  width: 100%;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: var(--nomero-navy);
+  color: #ffffff;
+}
+
+
+/* 배경 이미지 */
+
+.nomero-v2-cover-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.nomero-v2-cover-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+
+/* 배경 어둡게 처리 */
+
+.nomero-v2-cover-shade {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0.7)
+  );
+}
+
+
+/* 중앙 로고 영역 */
+
+.nomero-v2-cover-main {
+  position: relative;
+  z-index: 1;
+
+  width: min(85%, 1200px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 1.5vw;
+
+  padding: 100px 0 160px;
+
+  text-align: center;
+}
+
+.nomero-v2-cover-label {
+  font-size: clamp(11px, 0.8vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.nomero-v2-cover-logo {
+  width: min(70%, 900px);
+  overflow: hidden;
+}
+
+.nomero-v2-cover-logo img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+}
+
+.nomero-v2-cover-slogan {
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(16px, 1.6vw, 32px);
+  font-weight: 400;
+
+  letter-spacing: -0.04em;
+}
+
+
+/* 하단 프로젝트 정보 */
+
+.nomero-v2-cover-meta {
+  position: absolute;
+
+  left: 3vw;
+  right: 3vw;
+  bottom: 3vw;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 24px;
+
+  padding-top: 1.5vw;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+
+  z-index: 2;
+}
+
+.nomero-v2-cover-meta-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.nomero-v2-cover-meta-item span {
+  font-size: clamp(10px, 0.7vw, 14px);
+  letter-spacing: 0.08em;
+
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.nomero-v2-cover-meta-item p {
+  font-size: clamp(13px, 1vw, 20px);
+  font-weight: 500;
+}
+
+.nomero-v2-cover-meta-item:last-child {
+  text-align: right;
+}
+
+
+/* ==============================
+   COMMON SECTION LABEL
+============================== */
+
+.nomero-v2-section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid #d5d5dc;
+
+  font-size: clamp(11px, 0.8vw, 15px);
+  font-weight: 500;
+
+  letter-spacing: 0.06em;
+}
+
+
+/* ==============================
+   01. PROJECT OVERVIEW
+============================== */
+
+.nomero-v2-overview {
+  padding: clamp(65px, 6vw, 120px) 5vw;
+
+  background: #ffffff;
+  color: var(--nomero-navy);
+}
+
+
+/* 프로젝트 소개 */
+
+.nomero-v2-overview-main {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 6vw;
+
+  padding: clamp(50px, 5vw, 100px) 0;
+}
+
+
+/* 왼쪽 메인 타이포그래피 */
+
+.nomero-v2-overview-title {
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(34px, 4.8vw, 92px);
+  font-weight: 600;
+
+  line-height: 1;
+  letter-spacing: -0.075em;
+}
+
+.nomero-v2-overview-title > div {
+  overflow: hidden;
+}
+
+.nomero-v2-overview-title span {
+  display: block;
+}
+
+
+/* 라임 컬러 포인트 */
+
+.nomero-v2-overview-dot {
+  width: clamp(20px, 2vw, 40px);
+  aspect-ratio: 1;
+
+  margin-top: 2vw;
+
+  border-radius: 50%;
+
+  background: var(--nomero-lime);
+}
+
+
+/* 오른쪽 소개 텍스트 */
+
+.nomero-v2-overview-description {
+  max-width: 560px;
+}
+
+.nomero-v2-overview-description h3 {
+  margin-bottom: 1.5vw;
+
+  font-size: clamp(21px, 1.8vw, 34px);
+  font-weight: 600;
+
+  line-height: 1.5;
+  letter-spacing: -0.045em;
+}
+
+.nomero-v2-overview-description p {
+  font-size: clamp(15px, 1.05vw, 20px);
+
+  line-height: 1.8;
+  letter-spacing: -0.02em;
+
+  color: #666675;
+
+  word-break: keep-all;
+}
+
+
+/* ==============================
+   ROLE & TOOLS
+============================== */
+
+.nomero-v2-overview-detail {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 1fr);
+
+  gap: 6vw;
+
+  padding-top: 2.5vw;
+
+  border-top: 1px solid #d5d5dc;
+}
+
+.nomero-v2-overview-detail h4 {
+  margin-bottom: 1.5vw;
+
+  font-size: clamp(11px, 0.8vw, 15px);
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+  color: #777786;
+}
+
+
+/* 담당 역할 */
+
+.nomero-v2-role ul {
+  list-style: none;
+}
+
+.nomero-v2-role li {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  margin-bottom: 12px;
+}
+
+.nomero-v2-role li span {
+  font-size: 12px;
+  color: #92929e;
+}
+
+.nomero-v2-role li p {
+  font-size: clamp(16px, 1.2vw, 23px);
+  font-weight: 500;
+
+  letter-spacing: -0.03em;
+}
+
+
+/* 활용 기술 */
+
+.nomero-v2-tool-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.nomero-v2-tool-list span {
+  padding: 10px 18px;
+
+  border: 1px solid #ceced8;
+  border-radius: 100px;
+
+  font-size: clamp(12px, 0.9vw, 17px);
+  font-weight: 500;
+}
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1024px) {
+
+  .nomero-v2-overview-main {
+    gap: 4vw;
+  }
+
+  .nomero-v2-overview-title {
+    font-size: clamp(40px, 6vw, 70px);
+  }
+
+  .nomero-v2-cover-meta {
+    bottom: 30px;
+  }
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 768px) {
+
+  .nomero-v2-cover-main {
+    width: 90%;
+    gap: 18px;
+
+    padding-bottom: 200px;
+  }
+
+  .nomero-v2-cover-logo {
+    width: 90%;
+  }
+
+  .nomero-v2-cover-meta {
+    left: 20px;
+    right: 20px;
+    bottom: 25px;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px 16px;
+
+    padding-top: 20px;
+  }
+
+  .nomero-v2-overview {
+    padding: 60px 24px;
+  }
+
+  .nomero-v2-overview-main {
+    grid-template-columns: 1fr;
+    gap: 35px;
+
+    padding: 40px 0;
+  }
+
+  .nomero-v2-overview-title {
+    font-size: clamp(40px, 10vw, 80px);
+  }
+
+  .nomero-v2-overview-dot {
+    margin-top: 18px;
+  }
+
+  .nomero-v2-overview-description h3 {
+    margin-bottom: 16px;
+  }
+
+  .nomero-v2-overview-detail {
+    grid-template-columns: 1fr;
+
+    gap: 32px;
+
+    padding-top: 30px;
+  }
+
+  .nomero-v2-overview-detail h4 {
+    margin-bottom: 20px;
+  }
+
+  .nomero-v2-tool-list span {
+    padding: 8px 14px;
+  }
+}
+
+
+/* ==============================
+   02. BRAND STRATEGY
+============================== */
+
+.nomero-v2-strategy {
+  padding: clamp(60px, 6vw, 120px) 5vw;
+
+  background: var(--nomero-navy);
+  color: #ffffff;
+}
+
+.nomero-v2-strategy .nomero-v2-section-label {
+  border-color: rgba(255, 255, 255, 0.25);
+
+  color: var(--nomero-lime);
+}
+
+
+/* ==============================
+   STRATEGY HEADING
+============================== */
+
+.nomero-strategy-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: clamp(16px, 1.5vw, 30px);
+
+  padding: clamp(36px, 4vw, 80px) 0 20px;
+}
+
+.nomero-strategy-heading h2 {
+  margin: 0;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(45px, 6.5vw, 125px);
+  font-weight: 600;
+
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.nomero-strategy-heading h2 em {
+  font-style: normal;
+
+  color: var(--nomero-lime);
+}
+
+.nomero-strategy-heading p {
+  font-size: clamp(15px, 1.3vw, 25px);
+
+  line-height: 1.6;
+  letter-spacing: -0.03em;
+
+  color: #c2c2ce;
+}
+
+
+/* ==============================
+   STRATEGY DIAGRAM
+============================== */
+
+.nomero-strategy-diagram {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    90px
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 3vw;
+
+  padding: clamp(20px, 2vw, 40px) 0;
+}
+
+.nomero-strategy-before,
+.nomero-strategy-after {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 35px;
+}
+
+
+/* ==============================
+   EXISTING PERCEPTION
+============================== */
+
+.nomero-strategy-keywords {
+  position: relative;
+
+  width: 100%;
+  max-width: 540px;
+
+  aspect-ratio: 1.5 / 1;
+
+  display: flex;
+  flex-wrap: wrap;
+
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+
+  gap: 25px 20px;
+}
+
+.nomero-strategy-keyword {
+  position: relative;
+
+  display: inline-block;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(12px, 1.35vw, 26px);
+  font-weight: 500;
+
+  letter-spacing: -0.03em;
+
+  color: #dedee6;
+}
+
+.nomero-strategy-keyword-line {
+  position: absolute;
+
+  top: 50%;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background: #dedee6;
+
+  transform-origin: left center;
+}
+
+.nomero-strategy-keyword.keyword-1 {
+  font-size: clamp(22px, 2.5vw, 48px);
+}
+
+.nomero-strategy-keyword.keyword-3 {
+  font-size: clamp(17px, 1.8vw, 34px);
+}
+
+.nomero-strategy-keyword.keyword-6 {
+  font-size: clamp(20px, 2.1vw, 40px);
+}
+
+
+/* ==============================
+   ARROW
+============================== */
+
+.nomero-strategy-arrow {
+  width: 100%;
+
+  color: var(--nomero-lime);
+}
+
+.nomero-strategy-arrow svg {
+  display: block;
+  width: 100%;
+}
+
+
+/* ==============================
+   NEW BRAND VALUE
+============================== */
+
+.nomero-strategy-choice {
+  position: relative;
+
+  width: clamp(200px, 22vw, 420px);
+  aspect-ratio: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  border-radius: 50%;
+
+  background: var(--nomero-lime);
+  color: var(--nomero-navy);
+}
+
+.nomero-strategy-choice-ring {
+  position: absolute;
+  inset: 0;
+
+  border-radius: 50%;
+  border: 1px solid rgba(200, 227, 95, 0.6);
+
+  transform: scale(1.15);
+
+  pointer-events: none;
+}
+
+.nomero-strategy-choice strong {
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(34px, 4vw, 76px);
+  font-weight: 700;
+
+  line-height: 1;
+  letter-spacing: -0.08em;
+}
+
+.nomero-strategy-choice span {
+  font-size: clamp(12px, 1vw, 18px);
+
+  letter-spacing: -0.02em;
+}
+
+
+/* 도식화 하단 캡션 */
+
+.nomero-strategy-caption {
+  font-size: clamp(10px, 0.75vw, 14px);
+  font-weight: 500;
+
+  letter-spacing: 0.08em;
+
+  color: #a1a1b4;
+}
+
+.nomero-strategy-after .nomero-strategy-caption {
+  color: var(--nomero-lime);
+}
+
+
+/* ==============================
+   BRAND VALUES
+============================== */
+
+.nomero-strategy-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 3vw;
+
+  margin-top: 3vw;
+}
+
+.nomero-strategy-value {
+  padding-top: 24px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nomero-strategy-value > span {
+  font-size: clamp(11px, 0.8vw, 15px);
+
+  color: var(--nomero-lime);
+}
+
+.nomero-strategy-value h3 {
+  margin: 16px 0 12px;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(22px, 2.4vw, 46px);
+  font-weight: 500;
+
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+
+.nomero-strategy-value p {
+  font-size: clamp(13px, 1vw, 18px);
+
+  line-height: 1.6;
+
+  color: #b9b9c6;
+
+  word-break: keep-all;
+}
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1024px) {
+
+  .nomero-strategy-diagram {
+    grid-template-columns:
+      minmax(0, 1fr)
+      50px
+      minmax(0, 1fr);
+  }
+
+  .nomero-strategy-keywords {
+    gap: 15px;
+  }
+
+  .nomero-strategy-choice {
+    width: clamp(180px, 25vw, 280px);
+  }
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 768px) {
+
+  .nomero-v2-strategy {
+    padding: 60px 24px;
+  }
+
+  .nomero-strategy-heading {
+    grid-template-columns: 1fr;
+
+    gap: 24px;
+
+    padding: 40px 0;
+  }
+
+  .nomero-strategy-heading h2 {
+    font-size: clamp(38px, 10vw, 74px);
+  }
+
+  .nomero-strategy-diagram {
+    grid-template-columns: 1fr;
+
+    gap: 32px;
+
+    padding: 15px 0 40px;
+  }
+
+  .nomero-strategy-keywords {
+    max-width: 420px;
+
+    aspect-ratio: auto;
+    min-height: 140px;
+
+    gap: 15px;
+  }
+
+  .nomero-strategy-arrow {
+    width: 45px;
+    margin: 0 auto;
+
+    transform: rotate(90deg);
+  }
+
+  .nomero-strategy-choice {
+    width: min(65vw, 280px);
+  }
+
+  .nomero-strategy-choice strong {
+    font-size: clamp(32px, 9vw, 56px);
+  }
+
+  .nomero-strategy-values {
+    grid-template-columns: 1fr;
+
+    gap: 24px;
+
+    margin-top: 20px;
+  }
+
+  .nomero-strategy-value {
+    padding-top: 20px;
+  }
+}
+
+
+
+
+/* ==============================
+   BRAND RESEARCH
+============================== */
+
+.nomero-strategy-research {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 6vw;
+
+  padding: clamp(36px, 4vw, 76px) 0;
+}
+
+.nomero-research-item > span,
+.nomero-strategy-sub-label {
+  display: block;
+
+  font-size: clamp(11px, 0.8vw, 15px);
+  font-weight: 500;
+
+  letter-spacing: 0.08em;
+  color: var(--nomero-lime);
+}
+
+.nomero-research-item h3 {
+  margin: 18px 0;
+
+  font-size: clamp(22px, 2vw, 38px);
+  font-weight: 600;
+
+  letter-spacing: -0.045em;
+  line-height: 1.4;
+
+  word-break: keep-all;
+}
+
+.nomero-research-item p {
+  max-width: 580px;
+
+  font-size: clamp(14px, 1vw, 19px);
+
+  color: #c2c2ce;
+
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+
+/* ==============================
+   DESIGN STRATEGY
+============================== */
+
+.nomero-design-strategy {
+  padding: clamp(30px, 3vw, 60px) 0;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+
+  margin-bottom: clamp(30px, 3vw, 60px);
+}
+
+.nomero-design-strategy-flow {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 3vw;
+
+  padding: clamp(30px, 4vw, 70px) 0 10px;
+}
+
+.nomero-design-step {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 24px;
+
+  text-align: center;
+}
+
+
+/* 원형 도식 */
+
+.nomero-design-circle {
+  position: relative;
+
+  width: clamp(150px, 17vw, 320px);
+  max-width: 100%;
+  aspect-ratio: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+
+  transition:
+    background-color 0.6s ease,
+    color 0.6s ease,
+    border-color 0.6s ease;
+}
+
+.nomero-design-circle span {
+  font-size: clamp(11px, 0.8vw, 16px);
+}
+
+.nomero-design-circle h3 {
+  margin: 0;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(16px, 1.8vw, 34px);
+  font-weight: 600;
+
+  letter-spacing: -0.04em;
+}
+
+
+/* 마지막 원 강조 */
+
+.nomero-design-step:last-child
+.nomero-design-circle {
+  background: var(--nomero-lime);
+  border-color: var(--nomero-lime);
+
+  color: var(--nomero-navy);
+}
+
+
+/* 원 사이 연결선 */
+
+.nomero-design-step:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+
+  top: calc(clamp(150px, 17vw, 320px) / 2);
+  left: calc(50% + clamp(150px, 17vw, 320px) / 2);
+
+  width: calc(
+    100% + 3vw - clamp(150px, 17vw, 320px)
+  );
+
+  height: 1px;
+
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.45) 0px,
+    rgba(255, 255, 255, 0.45) 4px,
+    transparent 4px,
+    transparent 9px
+  );
+
+  pointer-events: none;
+}
+
+
+/* 설명 텍스트 */
+
+.nomero-design-step p {
+  max-width: 260px;
+
+  font-size: clamp(13px, 1vw, 18px);
+  line-height: 1.7;
+
+  color: #c2c2ce;
+
+  word-break: keep-all;
+}
+
+
+/* ==============================
+   BRAND CONCEPT SIZE
+============================== */
+
+.nomero-strategy-heading {
+  padding-top: clamp(24px, 2.5vw, 48px);
+  padding-bottom: 20px;
+}
+
+.nomero-strategy-heading h2 {
+  font-size: clamp(38px, 5.8vw, 110px);
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+  .nomero-strategy-research {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .nomero-design-strategy-flow {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+  }
+
+  .nomero-design-circle {
+    width: 190px;
+  }
+
+  .nomero-design-step:not(:last-child)::after {
+    display: none;
+  }
+
+  .nomero-design-circle h3 {
+    font-size: 22px;
+  }
+
+  .nomero-design-step p {
+    max-width: 300px;
+  }
+
+  .nomero-strategy-heading h2 {
+    font-size: clamp(34px, 9vw, 68px);
+  }
+
+  .nomero-v2-overview-title {
+    font-size: clamp(32px, 8.5vw, 68px);
+  }
+}
+
+
+/* ==============================
+   NOMERO BRAND FONTS
+============================== */
+
+
+
+
+/* ==============================
+   03. VISUAL IDENTITY
+============================== */
+
+.nomero-v2-identity {
+  padding: clamp(60px, 6vw, 120px) 5vw;
+
+  background: var(--nomero-navy);
+  color: #ffffff;
+}
+
+.nomero-v2-identity .nomero-v2-section-label {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--nomero-lime);
+}
+
+
+/* HEADING */
+
+.nomero-identity-heading {
+  padding: clamp(32px, 3vw, 60px) 0;
+}
+
+.nomero-identity-heading h2 {
+  margin: 0 0 20px;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(44px, 5.8vw, 110px);
+
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.nomero-identity-heading p {
+  max-width: 800px;
+
+  font-size: clamp(14px, 1.1vw, 21px);
+  line-height: 1.7;
+
+  color: #c2c2ce;
+
+  word-break: keep-all;
+}
+
+
+/* COMMON LABEL */
+
+.nomero-identity-label {
+  display: block;
+
+  font-size: clamp(11px, 0.85vw, 16px);
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+}
+
+
+/* ==============================
+   LOGO & TYPOGRAPHY
+============================== */
+
+.nomero-identity-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 2px;
+}
+
+.nomero-identity-logo,
+.nomero-identity-type {
+  position: relative;
+
+  min-width: 0;
+  min-height: clamp(260px, 25vw, 480px);
+
+  padding: clamp(24px, 2.5vw, 48px);
+}
+
+
+/* LOGO */
+
+.nomero-identity-logo {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  color: var(--nomero-navy);
+}
+
+.nomero-identity-logo .nomero-identity-label {
+  position: absolute;
+
+  top: clamp(24px, 2.5vw, 48px);
+  left: clamp(24px, 2.5vw, 48px);
+}
+
+
+
+
+/* TYPOGRAPHY */
+
+.nomero-identity-type {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  gap: 24px;
+
+  background: var(--nomero-lime);
+  color: var(--nomero-navy);
+}
+
+.nomero-type-en,
+.nomero-type-kr {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+.nomero-type-en {
+  font-family: "Montserrat", sans-serif;
+}
+
+.nomero-type-kr {
+  font-family: "Paperlogy", Pretendard, sans-serif;
+
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(25, 25, 56, 0.25);
+}
+
+.nomero-type-en > span,
+.nomero-type-kr > span {
+  font-size: clamp(11px, 0.8vw, 15px);
+}
+
+.nomero-type-en strong,
+.nomero-type-kr strong {
+  font-size: clamp(28px, 3.8vw, 72px);
+
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1.2;
+}
+
+.nomero-type-en p,
+.nomero-type-kr p {
+  font-size: clamp(11px, 1vw, 19px);
+
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   COLOR SYSTEM
+============================== */
+
+.nomero-identity-color {
+  margin-top: clamp(36px, 4vw, 80px);
+}
+
+.nomero-color-heading {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 20px;
+}
+
+.nomero-color-heading > span:last-child {
+  font-size: clamp(10px, 0.75vw, 14px);
+  color: #b8b8c6;
+}
+
+.nomero-color-row {
+  display: flex;
+
+  width: 100%;
+}
+
+.nomero-color-item {
+  position: relative;
+
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  flex: 1;
+  min-width: 0;
+
+  height: clamp(100px, 11vw, 210px);
+
+  padding: clamp(14px, 1.5vw, 28px);
+
+  border: 0;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(14px, 1.2vw, 23px);
+  font-weight: 500;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    flex 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* 메인 컬러 비중 강조 */
+
+.color-row-1 {
+  border-top: 1px solid #62627a;
+  border-left: 1px solid #62627a;
+}
+
+.color-row-1 .nomero-color-item:first-child {
+  flex: 1.6;
+}
+
+
+/* 두 번째 행 */
+
+.color-row-2 .nomero-color-item {
+  height: clamp(80px, 7vw, 140px);
+}
+
+
+/* 호버 시 컬러 확장 */
+
+@media (hover: hover) {
+
+  .nomero-color-row:hover .nomero-color-item {
+    flex: 1;
+  }
+
+  .nomero-color-row:hover .nomero-color-item:hover {
+    flex: 2;
+  }
+
+  .nomero-color-item:hover .nomero-color-copy {
+    opacity: 1;
+  }
+}
+
+.nomero-color-copy {
+  font-size: clamp(10px, 0.7vw, 13px);
+
+  opacity: 0.65;
+
+  white-space: nowrap;
+
+  transition: opacity 0.3s ease;
+}
+
+.nomero-color-item:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--nomero-lime);
+  outline-offset: -5px;
+}
+
+
+/* 스크린리더 복사 상태 알림 */
+
+.nomero-copy-status {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+}
+
+
+/* ==============================
+   DESIGN KEYWORDS
+============================== */
+
+.nomero-identity-keywords {
+  margin-top: clamp(40px, 4.5vw, 90px);
+}
+
+.nomero-keyword-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 8px;
+
+  max-width: 1250px;
+
+  margin: clamp(24px, 3vw, 56px) auto 0;
+}
+
+.nomero-keyword-circle {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(8px, 1vw, 20px);
+
+  padding: 12%;
+
+  background: #ffffff;
+  color: var(--nomero-navy);
+
+  border-radius: 50%;
+
+  text-align: center;
+}
+
+.nomero-keyword-circle h3 {
+  margin: 0;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(18px, 2vw, 36px);
+
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.nomero-keyword-circle p {
+  font-size: clamp(12px, 0.95vw, 17px);
+
+  line-height: 1.65;
+  letter-spacing: -0.03em;
+
+  word-break: keep-all;
+}
+
+
+/* 움직이는 그래픽 공통 */
+
+.nomero-keyword-motion {
+  position: relative;
+
+  width: 65%;
+  aspect-ratio: 1.8 / 1;
+
+  display: grid;
+  place-items: center;
+}
+
+.nomero-keyword-motion > span {
+  position: absolute;
+  display: block;
+}
+
+
+/* ==============================
+   MINIMAL
+============================== */
+
+.motion-minimal > span {
+  width: 25%;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: var(--nomero-navy);
+
+  animation:
+    nomeroMinimal 4s ease-in-out infinite;
+}
+
+.motion-minimal > span:nth-child(1) {
+  --move-x: -110%;
+  --move-y: -80%;
+}
+
+.motion-minimal > span:nth-child(2) {
+  --move-x: 110%;
+  --move-y: -80%;
+}
+
+.motion-minimal > span:nth-child(3) {
+  --move-x: -110%;
+  --move-y: 80%;
+}
+
+.motion-minimal > span:nth-child(4) {
+  --move-x: 110%;
+  --move-y: 80%;
+}
+
+@keyframes nomeroMinimal {
+
+  0%, 100% {
+    transform:
+      translate(var(--move-x), var(--move-y))
+      scale(0.65);
+  }
+
+  40%, 65% {
+    transform:
+      translate(0, 0)
+      scale(1.6);
+  }
+
+}
+
+
+/* ==============================
+   VIBRANT
+============================== */
+
+.motion-vibrant > span {
+  width: 35%;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  animation:
+    nomeroVibrant 4s ease-in-out infinite;
+}
+
+.motion-vibrant > span:nth-child(1) {
+  background: var(--nomero-navy);
+
+  --move-x: -65%;
+  --move-y: 20%;
+}
+
+.motion-vibrant > span:nth-child(2) {
+  background: var(--nomero-lime);
+
+  --move-x: 65%;
+  --move-y: 20%;
+
+  animation-delay: -0.2s;
+}
+
+.motion-vibrant > span:nth-child(3) {
+  background: var(--nomero-red);
+
+  --move-x: 0%;
+  --move-y: -60%;
+
+  animation-delay: -0.4s;
+}
+
+@keyframes nomeroVibrant {
+
+  0%, 100% {
+    transform: translate(0, 0) scale(0.65);
+  }
+
+  45%, 65% {
+    transform:
+      translate(var(--move-x), var(--move-y))
+      scale(1);
+  }
+
+}
+
+
+/* ==============================
+   FLEXIBLE
+============================== */
+
+.motion-flexible > span {
+  width: 42%;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: var(--nomero-navy);
+
+  animation:
+    nomeroFlexible 5s
+    cubic-bezier(0.45, 0, 0.55, 1)
+    infinite;
+}
+
+@keyframes nomeroFlexible {
+
+  0%, 100% {
+    border-radius: 50%;
+
+    transform: rotate(0deg) scale(1);
+  }
+
+  30% {
+    border-radius: 50px;
+
+    transform:
+      rotate(-35deg)
+      scale(1.9, 0.65);
+  }
+
+  65% {
+    border-radius: 12%;
+
+    transform:
+      rotate(45deg)
+      scale(0.85, 1.2);
+  }
+
+}
+
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1024px) {
+
+  .nomero-keyword-circle {
+    gap: 10px;
+    padding: 10%;
+  }
+
+  .nomero-keyword-circle h3 {
+    font-size: clamp(16px, 2.2vw, 24px);
+  }
+
+  .nomero-keyword-circle p {
+    font-size: 12px;
+  }
+
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 768px) {
+
+  .nomero-v2-identity {
+    padding: 60px 24px;
+  }
+
+  .nomero-identity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nomero-identity-logo {
+    min-height: 230px;
+  }
+
+  .nomero-identity-type {
+    min-height: 300px;
+  }
+
+  .nomero-type-en strong,
+  .nomero-type-kr strong {
+    font-size: clamp(28px, 7vw, 46px);
+  }
+
+  .nomero-color-item {
+    flex-direction: column;
+
+    align-items: flex-start;
+    justify-content: flex-end;
+
+    gap: 5px;
+
+    padding: 10px;
+
+    font-size: 12px;
+  }
+
+  .color-row-1 .nomero-color-item:first-child {
+    flex: 1;
+  }
+
+  .nomero-color-copy {
+    font-size: 10px;
+    white-space: normal;
+  }
+
+  .nomero-keyword-grid {
+    grid-template-columns: 1fr;
+
+    max-width: 340px;
+
+    gap: 16px;
+  }
+
+  .nomero-keyword-circle {
+    gap: 12px;
+    padding: 12%;
+  }
+
+  .nomero-keyword-circle h3 {
+    font-size: 26px;
+  }
+
+  .nomero-keyword-circle p {
+    font-size: 14px;
+  }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nomero-keyword-motion > span {
+    animation: none;
+  }
+
+  .motion-vibrant > span {
+    transform:
+      translate(var(--move-x), var(--move-y));
+  }
+
+  .nomero-color-item {
+    transition: none;
+  }
+
+}
+
+
+
+
+/* ==============================
+   LOGO CONSTRUCTION
+============================== */
+
+.nomero-identity-logo {
+  background: #f5f5f5;
+}
+
+.nomero-logo-construction {
+  position: relative;
+
+  width: 100%;
+}
+
+.nomero-logo-construction img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  filter: none;
+}
+
+
+/* 로고 가이드라인 */
+
+.nomero-logo-guide-image {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+
+/* 실제 로고 */
+
+.nomero-logo-symbol {
+  position: relative;
+
+  z-index: 2;
+}
+
+
+/* ==============================
+   04. PROMOTIONAL WEB
+============================== */
+
+.nomero-v2-promo {
+  padding: clamp(60px, 6vw, 120px) 5vw;
+
+  background: #ffffff;
+  color: var(--nomero-navy);
+}
+
+
+/* HEADING */
+
+.nomero-promo-heading {
+  padding: clamp(36px, 4vw, 76px) 0;
+}
+
+.nomero-promo-heading h2 {
+  margin: 0 0 clamp(20px, 2vw, 40px);
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(42px, 5.8vw, 110px);
+  font-weight: 600;
+
+  letter-spacing: -0.07em;
+  line-height: 1.1;
+}
+
+.nomero-promo-description {
+  max-width: 850px;
+}
+
+.nomero-promo-description h3 {
+  margin-bottom: 12px;
+
+  font-size: clamp(20px, 1.8vw, 34px);
+  font-weight: 600;
+
+  letter-spacing: -0.04em;
+  line-height: 1.4;
+
+  word-break: keep-all;
+}
+
+.nomero-promo-description p {
+  font-size: clamp(14px, 1.1vw, 20px);
+
+  line-height: 1.8;
+  letter-spacing: -0.02em;
+
+  color: #666675;
+
+  word-break: keep-all;
+}
+
+
+/* ==============================
+   WEBSITE PREVIEW
+============================== */
+
+.nomero-promo-preview {
+  width: 84%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+}
+
+.nomero-promo-browser {
+  overflow: hidden;
+
+  border: 1px solid #dedee3;
+  border-radius: 10px;
+
+  background: #eeeeee;
+
+  transition: box-shadow 0.5s ease;
+}
+
+.nomero-promo-browser.is-exploring {
+  box-shadow: 0 10px 45px rgba(25, 25, 56, 0.12);
+}
+
+
+/* 브라우저 상단 바 */
+
+.nomero-promo-browser-bar {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 12px 16px;
+
+  background: #eeeeee;
+}
+
+.nomero-browser-dots {
+  display: flex;
+  gap: 6px;
+
+  flex-shrink: 0;
+}
+
+.nomero-browser-dots span {
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+}
+
+.nomero-browser-dots span:nth-child(1) {
+  background: #ff605c;
+}
+
+.nomero-browser-dots span:nth-child(2) {
+  background: #ffbd44;
+}
+
+.nomero-browser-dots span:nth-child(3) {
+  background: #00ca4e;
+}
+
+
+/* 주소 표시 영역 */
+
+.nomero-browser-address {
+  flex: 1;
+  min-width: 0;
+
+  padding: 10px 16px;
+
+  border-radius: 5px;
+
+  background: #ffffff;
+
+  font-size: clamp(10px, 0.8vw, 15px);
+  color: #777777;
+
+  text-align: center;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nomero-browser-external {
+  color: var(--nomero-navy);
+
+  font-size: 20px;
+  text-decoration: none;
+}
+
+
+/* iframe */
+
+.nomero-promo-browser-content {
+  position: relative;
+
+  width: 100%;
+
+  height: min(48vw, 65svh);
+
+  overflow: hidden;
+
+  background: #ffffff;
+}
+
+.nomero-promo-browser-content iframe {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border: none;
+
+  pointer-events: none;
+}
+
+.nomero-promo-browser.is-exploring iframe {
+  pointer-events: auto;
+}
+
+
+
+/* ==============================
+   EXPLORE MODE
+============================== */
+
+.nomero-promo-explore-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(17, 17, 17, 0.543);
+
+  z-index: 2;
+
+  transition:
+    background-color 0.4s ease;
+}
+
+.nomero-promo-explore-overlay:hover {
+  background: rgba(25, 25, 56, 0.22);
+}
+
+.nomero-explore-button {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  padding: 16px 24px;
+
+  background: var(--nomero-navy);
+  color: #ffffff;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 100px;
+
+  font-family: inherit;
+  font-size: clamp(13px, 1vw, 18px);
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.nomero-explore-button:hover {
+  background: var(--nomero-lime);
+  color: var(--nomero-navy);
+
+  transform: scale(1.04);
+}
+
+
+/* 하단 컨트롤 */
+
+.nomero-promo-controls {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  min-height: 60px;
+
+  padding: 16px 0;
+
+  font-size: clamp(11px, 0.85vw, 16px);
+}
+
+.nomero-promo-mode {
+  color: #777786;
+}
+
+.nomero-promo-controls a {
+  margin-left: auto;
+
+  color: var(--nomero-navy);
+
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nomero-promo-controls a:hover {
+  text-decoration: underline;
+}
+
+
+/* 체험 모드 종료 */
+
+.nomero-exit-button {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px 18px;
+
+  border: 1px solid #d5d5dc;
+  border-radius: 100px;
+
+  background: #ffffff;
+  color: var(--nomero-navy);
+
+  font-family: inherit;
+  font-size: inherit;
+
+  cursor: pointer;
+}
+
+.nomero-exit-button span {
+  color: #729526;
+
+  font-size: 10px;
+}
+
+
+/* ==============================
+   KEY APPROACH
+============================== */
+
+.nomero-promo-approaches {
+  margin-top: clamp(40px, 4vw, 80px);
+}
+
+.nomero-promo-approach-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 3vw;
+
+  margin-top: 24px;
+}
+
+.nomero-promo-approach {
+  padding-top: 20px;
+
+  border-top: 1px solid var(--nomero-navy);
+}
+
+.nomero-promo-approach > span {
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(11px, 0.9vw, 16px);
+
+  color: #888897;
+}
+
+.nomero-promo-approach h3 {
+  margin: 16px 0 12px;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(21px, 2vw, 38px);
+  font-weight: 600;
+
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.nomero-promo-approach p {
+  max-width: 340px;
+
+  font-size: clamp(14px, 1vw, 18px);
+
+  color: #666675;
+
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+
+/* ==============================
+   INTERACTION DESIGN
+============================== */
+
+.nomero-promo-interactions {
+  margin-top: clamp(60px, 6vw, 120px);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: clamp(30px, 4vw, 80px);
+}
+
+.nomero-promo-interaction {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 5vw;
+
+  padding-bottom: clamp(30px, 4vw, 80px);
+
+  border-bottom: 1px solid #dedee5;
+}
+
+
+/* 두 번째 사례 좌우 반전 */
+
+.nomero-promo-interaction:nth-of-type(2) {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.4fr);
+}
+
+.nomero-promo-interaction:nth-of-type(2)
+.nomero-promo-interaction-image {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.nomero-promo-interaction:nth-of-type(2)
+.nomero-promo-interaction-text {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+
+/* 인터랙션 이미지 */
+
+.nomero-promo-interaction-image {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  overflow: hidden;
+
+  background: #f5f5f5;
+}
+
+.nomero-promo-interaction-image img {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  background: #f5f5f5;
+
+  z-index: 1;
+}
+
+
+/* 이미지 준비 전 임시 영역 */
+
+.nomero-interaction-placeholder {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: clamp(11px, 1vw, 18px);
+
+  letter-spacing: 0.06em;
+
+  color: #92929e;
+}
+
+
+/* 인터랙션 설명 */
+
+.nomero-promo-interaction-text > span {
+  font-size: clamp(11px, 0.8vw, 15px);
+
+  font-weight: 500;
+  letter-spacing: 0.06em;
+
+  color: #888897;
+}
+
+.nomero-promo-interaction-text h3 {
+  margin: 20px 0 16px;
+
+  font-size: clamp(22px, 2.2vw, 42px);
+
+  font-weight: 600;
+  letter-spacing: -0.05em;
+
+  line-height: 1.4;
+
+  word-break: keep-all;
+}
+
+.nomero-promo-interaction-text p {
+  font-size: clamp(14px, 1vw, 19px);
+
+  line-height: 1.8;
+
+  color: #666675;
+
+  word-break: keep-all;
+}
+
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 1024px) {
+
+  .nomero-promo-preview {
+    width: 90%;
+  }
+
+  .nomero-promo-browser-content {
+    height: min(55vw, 65svh);
+  }
+
+  .nomero-promo-interaction {
+    gap: 3vw;
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .nomero-v2-promo {
+    padding: 60px 24px;
+  }
+
+  .nomero-promo-heading h2 {
+    font-size: clamp(34px, 9vw, 64px);
+  }
+
+  .nomero-promo-preview {
+    width: 100%;
+  }
+
+  .nomero-promo-browser-bar {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .nomero-browser-dots {
+    gap: 4px;
+  }
+
+  .nomero-browser-dots span {
+    width: 7px;
+    height: 7px;
+  }
+
+  .nomero-browser-address {
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .nomero-promo-browser-content {
+    height: clamp(180px, 55vw, 350px);
+  }
+
+  .nomero-promo-controls {
+    align-items: flex-start;
+  }
+
+  .nomero-promo-approach-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .nomero-promo-interaction,
+  .nomero-promo-interaction:nth-of-type(2) {
+    grid-template-columns: 1fr;
+
+    gap: 24px;
+  }
+
+  .nomero-promo-interaction:nth-of-type(2)
+  .nomero-promo-interaction-image,
+
+  .nomero-promo-interaction:nth-of-type(2)
+  .nomero-promo-interaction-text {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .nomero-promo-interaction-text h3 {
+    margin: 12px 0;
+  }
+
+}

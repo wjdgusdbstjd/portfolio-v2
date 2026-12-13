@@ -1,0 +1,499 @@
+/* ==============================
+   EXPERIENCE STRUCTURE
+============================== */
+
+.hst-section {
+  box-sizing: border-box;
+
+  width: 100%;
+  padding: 5vw 5vw 9vw;
+
+  background: #ffffff;
+  color: #171717;
+
+  font-family: "Pretendard", sans-serif;
+}
+
+.hst-section *,
+.hst-section *::before,
+.hst-section *::after {
+  box-sizing: border-box;
+}
+
+/* ==============================
+   SECTION LABEL
+============================== */
+
+.hst-section-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* ==============================
+   INTRO
+============================== */
+
+.hst-intro {
+  margin-top: 5vw;
+  margin-bottom: 6vw;
+}
+
+.hst-intro h2 {
+  margin: 0;
+
+  font-size: clamp(42px, 6.2vw, 120px);
+  font-weight: 500;
+
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+
+.hst-intro p {
+  max-width: 540px;
+
+  margin: 2vw 0 0;
+
+  color: #777777;
+
+  font-size: clamp(14px, 1.1vw, 19px);
+  font-weight: 400;
+
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+/* ==============================
+   FLOW LAYOUT
+============================== */
+
+.hst-flow {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 4vw;
+
+  width: 100%;
+}
+
+.hst-step {
+  position: relative;
+
+  min-width: 0;
+
+  animation: hst-step-reveal 1s
+    var(--step-delay) both;
+
+  animation-play-state: paused;
+}
+
+/* ==============================
+   CIRCLE
+============================== */
+
+.hst-circle-area {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.hst-circle {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  border: 1px solid #bcbcbc;
+  border-radius: 50%;
+
+  animation: hst-circle-active 6s
+    var(--active-delay) infinite;
+
+  animation-play-state: paused;
+}
+
+.hst-circle-inner {
+  position: absolute;
+
+  inset: 7%;
+
+  border: 1px solid #e9e9e9;
+  border-radius: 50%;
+
+  animation: hst-circle-inner 6s
+    var(--active-delay) infinite;
+
+  animation-play-state: paused;
+}
+
+.hst-circle-content {
+  position: relative;
+
+  text-align: center;
+  z-index: 1;
+}
+
+.hst-circle-content h3 {
+  margin: 0;
+
+  font-size: clamp(25px, 3vw, 58px);
+  font-weight: 500;
+
+  letter-spacing: -0.055em;
+
+  animation: hst-title-active 6s
+    var(--active-delay) infinite;
+
+  animation-play-state: paused;
+}
+
+/* ==============================
+   ORBIT DOT
+============================== */
+
+.hst-circle-dot {
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: 50%;
+
+  animation: hst-orbit 8s linear infinite;
+
+  animation-play-state: paused;
+}
+
+.hst-circle-dot::before {
+  content: "";
+
+  position: absolute;
+
+  top: -4px;
+  left: 50%;
+
+  width: 8px;
+  height: 8px;
+
+  background: #171717;
+  border-radius: 50%;
+
+  transform: translateX(-50%);
+}
+
+/* ==============================
+   CONNECTION
+============================== */
+
+.hst-connector {
+  position: absolute;
+
+  top: 0;
+  left: 100%;
+
+  width: 4vw;
+  aspect-ratio: 4 / 1;
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+}
+
+/* 원의 중앙 높이에 맞춰 연결선 배치 */
+
+.hst-connector {
+  top: auto;
+  bottom: auto;
+
+  margin-top: calc(
+    -1 * (100% - 4vw) / 2 - 0.5vw
+  );
+}
+
+.hst-connector-line {
+  position: absolute;
+
+  top: 50%;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background: #d6d6d6;
+
+  transform-origin: left center;
+
+  animation: hst-line-reveal 1.2s
+    var(--step-delay) both;
+
+  animation-play-state: paused;
+}
+
+.hst-connector-dot {
+  position: absolute;
+
+  top: 50%;
+  left: 0;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background: #171717;
+
+  animation: hst-travel 6s
+    var(--active-delay) infinite;
+
+  animation-play-state: paused;
+}
+
+/* 연결선 위치 보정 */
+
+.hst-step {
+  --circle-size: calc((90vw - 8vw) / 3);
+}
+
+.hst-connector {
+  top: calc(var(--circle-size) / 2);
+  margin-top: 0;
+}
+
+/* ==============================
+   STEP DESCRIPTION
+============================== */
+
+.hst-step-description {
+  margin-top: 2.5vw;
+
+  text-align: center;
+}
+
+.hst-step-description h4 {
+  margin: 0 0 12px;
+
+  font-size: clamp(17px, 1.4vw, 25px);
+  font-weight: 500;
+
+  letter-spacing: -0.03em;
+}
+
+.hst-step-description p {
+  max-width: 340px;
+
+  margin: 0 auto;
+
+  color: #777777;
+
+  font-size: clamp(14px, 1.05vw, 18px);
+  line-height: 1.7;
+
+  word-break: keep-all;
+}
+
+/* ==============================
+   PLAY STATE
+============================== */
+
+.hst-section.is-playing .hst-step,
+.hst-section.is-playing .hst-circle,
+.hst-section.is-playing .hst-circle-inner,
+.hst-section.is-playing .hst-circle-content h3,
+.hst-section.is-playing .hst-circle-dot,
+.hst-section.is-playing .hst-connector-line,
+.hst-section.is-playing .hst-connector-dot {
+  animation-play-state: running;
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes hst-step-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hst-circle-active {
+  0%,
+  100% {
+    border-color: #bcbcbc;
+  }
+
+  10%,
+  25% {
+    border-color: #171717;
+  }
+
+  40% {
+    border-color: #bcbcbc;
+  }
+}
+
+@keyframes hst-circle-inner {
+  0%,
+  100% {
+    transform: scale(1);
+    border-color: #e9e9e9;
+  }
+
+  10%,
+  25% {
+    transform: scale(0.82);
+    border-color: #bcbcbc;
+  }
+
+  40% {
+    transform: scale(1);
+    border-color: #e9e9e9;
+  }
+}
+
+@keyframes hst-title-active {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  10%,
+  25% {
+    transform: scale(1.09);
+  }
+
+  40% {
+    transform: scale(1);
+  }
+}
+
+@keyframes hst-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hst-line-reveal {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hst-travel {
+  0%,
+  27% {
+    left: 0;
+    opacity: 0;
+
+    transform: translate(-50%, -50%);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  42% {
+    left: 100%;
+    opacity: 1;
+
+    transform: translate(-50%, -50%);
+  }
+
+  45%,
+  100% {
+    left: 100%;
+    opacity: 0;
+
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+  .hst-section {
+    padding: 40px 5vw 70px;
+  }
+
+  .hst-section-label {
+    font-size: 10px;
+  }
+
+  .hst-intro {
+    margin-top: 40px;
+    margin-bottom: 50px;
+  }
+
+  .hst-intro p {
+    margin-top: 24px;
+  }
+
+  .hst-flow {
+    grid-template-columns: 1fr;
+
+    gap: 50px;
+  }
+
+  .hst-step {
+    width: 100%;
+    max-width: 420px;
+
+    margin: 0 auto;
+  }
+
+  .hst-connector {
+    display: none;
+  }
+
+  .hst-circle-content h3 {
+    font-size: clamp(32px, 8vw, 48px);
+  }
+
+  .hst-step-description {
+    margin-top: 24px;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hst-section *,
+  .hst-section *::before,
+  .hst-section *::after {
+    animation: none !important;
+  }
+
+  .hst-connector-dot {
+    display: none;
+  }
+}

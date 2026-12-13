@@ -1,0 +1,189 @@
+.mhworkbook-section {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 5vw 6vw 9vw;
+
+  background: #ffffff;
+  color: #191919;
+
+  font-family: "Pretendard", sans-serif;
+}
+
+/* SECTION LABEL */
+
+.mhworkbook-section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+
+  color: #888888;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.mhworkbook-section-label span:first-child {
+  color: #8f55fa;
+}
+
+/* MAIN LAYOUT */
+
+.mhworkbook-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+
+  align-items: center;
+
+  gap: 5vw;
+
+  margin-top: 5vw;
+}
+
+/* LEFT CONTENT */
+
+.mhworkbook-content {
+  min-width: 0;
+}
+
+.mhworkbook-content h2 {
+  margin: 0;
+
+  font-family: "Paperlogy", sans-serif;
+  font-size: clamp(28px, 2.9vw, 58px);
+  font-weight: 700;
+
+  line-height: 1.35;
+  letter-spacing: -0.055em;
+
+  word-break: keep-all;
+}
+
+.mhworkbook-content h2 em {
+  color: #8f55fa;
+  font-style: normal;
+}
+
+.mhworkbook-description {
+  margin: 12px 0 0;
+
+  font-size: clamp(14px, 1.05vw, 19px);
+  line-height: 1.8;
+
+  color: #777777;
+
+  word-break: keep-all;
+}
+
+/* FEATURES */
+
+.mhworkbook-features {
+  margin-top: 3vw;
+}
+
+.mhworkbook-feature {
+  padding: 24px 0;
+
+  border-top: 1px solid #e5e5e5;
+}
+
+.mhworkbook-feature:last-child {
+  padding-bottom: 0;
+}
+
+.mhworkbook-feature span {
+  color: #8f55fa;
+
+  font-size: clamp(11px, 0.85vw, 15px);
+  font-weight: 600;
+
+  letter-spacing: 0.03em;
+}
+
+.mhworkbook-feature h3 {
+  margin: 12px 0;
+
+  font-family: "Paperlogy", sans-serif;
+  font-size: clamp(21px, 1.65vw, 32px);
+  font-weight: 600;
+
+  letter-spacing: -0.04em;
+
+  color: #191919;
+}
+
+.mhworkbook-feature p {
+  margin: 0;
+
+  font-size: clamp(13px, 1vw, 18px);
+  line-height: 1.75;
+
+  color: #777777;
+
+  word-break: keep-all;
+}
+
+/* RIGHT IMAGE */
+
+.mhworkbook-image {
+  position: relative;
+  top: 6vw;
+
+  width: 100%;
+  height: auto;
+
+  overflow: hidden;
+  border-radius: 28px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.09),
+    0 5px 12px rgba(0, 0, 0, 0.035);
+}
+
+.mhworkbook-image img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+  object-position: center;
+
+  border-radius: inherit;
+}
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .mhworkbook-section {
+    padding: 60px 6vw 80px;
+  }
+
+  .mhworkbook-layout {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .mhworkbook-description {
+    margin-top: 20px;
+  }
+
+  .mhworkbook-features {
+    margin-top: 30px;
+  }
+
+  .mhworkbook-image {
+    border-radius: 18px;
+  }
+}
+
+.mhworkbook-feature p {
+  max-width: 87%;
+}
