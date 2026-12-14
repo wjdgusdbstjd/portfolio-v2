@@ -252,8 +252,7 @@
 }
 
 .zoom-layer {
-  transform-origin: 87% 55%;
-  will-change: transform, opacity;
+  will-change: opacity;
 }
 
 .zoom-white-layer {

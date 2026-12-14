@@ -1268,3 +1268,12 @@
 .about-work-link .work-transition-bottom span:last-child {
   font-size: 1.8vw;
 }
+
+
+.about-resume-area {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}

@@ -202,7 +202,20 @@ function ParticleTypography({ progress = 0 }) {
         positions[index + 2] = 0;
       }
 
-      geometry = new THREE.BufferGeometry();
+        geometry = new THREE.BufferGeometry();
+        
+        const seeds = new Float32Array(count);
+
+for (let i = 0; i < count; i++) {
+  seeds[i] = Math.random();
+}
+
+geometry.setAttribute(
+  "aSeed",
+  new THREE.BufferAttribute(seeds, 1)
+);
+        
+        
 
       geometry.setAttribute(
         "position",
@@ -212,13 +225,100 @@ function ParticleTypography({ progress = 0 }) {
         )
       );
 
-      material = new THREE.PointsMaterial({
-        color: "#f5f5f0",
-        size: 0.022,
-        transparent: true,
-        opacity: 0.95,
-        sizeAttenuation: true,
-      });
+      material = new THREE.ShaderMaterial({
+  uniforms: {
+    uTime: { value: 0 },
+    uScatter: { value: 0 },
+    uPixelRatio: { value: renderer.getPixelRatio() },
+  },
+
+  vertexShader: `
+    attribute float aSeed;
+
+    uniform float uTime;
+    uniform float uScatter;
+    uniform float uPixelRatio;
+
+    varying float vBrightness;
+    varying float vStar;
+
+    void main() {
+      vec4 mvPosition =
+        modelViewMatrix * vec4(position, 1.0);
+
+      float star = step(0.92, aSeed);
+
+      float twinkle =
+        0.5 + 0.5 * sin(
+          uTime * (0.8 + aSeed * 1.5)
+          + aSeed * 100.0
+        );
+
+      float pointSize = mix(2.5, 3.8, aSeed);
+
+      pointSize += star * 2.5 * uScatter;
+      pointSize += star * twinkle * uScatter;
+
+      gl_PointSize =
+        pointSize * uPixelRatio;
+
+      gl_Position =
+        projectionMatrix * mvPosition;
+
+      vBrightness = mix(0.50, 0.85, aSeed);
+      vBrightness *= mix(
+        1.0,
+        0.65 + twinkle * 0.35,
+        star * uScatter
+      );
+
+      vStar = star * uScatter;
+    }
+  `,
+
+  fragmentShader: `
+    varying float vBrightness;
+    varying float vStar;
+
+    void main() {
+      float distanceToCenter =
+        length(gl_PointCoord - vec2(0.5));
+
+      float core =
+        1.0 - smoothstep(
+          0.08,
+          0.35,
+          distanceToCenter
+        );
+
+      float glow =
+        1.0 - smoothstep(
+          0.12,
+          0.5,
+          distanceToCenter
+        );
+
+      float alpha = clamp(
+        core * vBrightness
+        + glow * (0.05 + vStar * 0.18),
+        0.0,
+        1.0
+      );
+
+      vec3 color = mix(
+        vec3(0.78, 0.82, 0.88),
+        vec3(1.0, 1.0, 1.0),
+        vBrightness
+      );
+
+      gl_FragColor = vec4(color, alpha);
+    }
+  `,
+
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.NormalBlending,
+});
 
       particles = new THREE.Points(
         geometry,
@@ -307,7 +407,9 @@ function ParticleTypography({ progress = 0 }) {
       );
 
       const scatterAmount =
-        Math.sin(p * Math.PI);
+          Math.sin(p * Math.PI);
+        material.uniforms.uTime.value = time;
+material.uniforms.uScatter.value = scatterAmount;
 
       raycaster.setFromCamera(mouse, camera);
 

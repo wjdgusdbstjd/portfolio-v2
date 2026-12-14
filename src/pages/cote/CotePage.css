@@ -21,7 +21,8 @@
   width: 100%;
 
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
+gap: 48px;
   align-items: center;
 
   padding: 32px 3vw;
@@ -50,5 +51,12 @@
 @media (max-width: 768px) {
   .cote-page-header {
     padding: 24px 5vw;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .cote-page-header {
+    gap: 24px;
   }
 }

@@ -244,7 +244,7 @@ function WorkPage() {
 
         <span>DESIGN & INTERACTION</span>
 
-        <span>SELECT A PROJECT ↗</span>
+        {/* <span>SELECT A PROJECT ↗</span> */}
 
       </footer>
 

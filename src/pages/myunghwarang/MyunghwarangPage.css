@@ -23,7 +23,8 @@
   box-sizing: border-box;
 
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
+gap: 48px;
   align-items: center;
 
   padding: 32px 3vw;
@@ -60,5 +61,12 @@
 
   .myunghwarang-header a {
     font-size: 12px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .myunghwarang-header {
+    gap: 24px;
   }
 }

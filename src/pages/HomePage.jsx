@@ -164,7 +164,7 @@ function HomePage() {
           className="cinematic-layer zoom-layer"
           style={{
             opacity: finalOpacity,
-            transform: `scale(${zoomScale})`,
+            
 
             pointerEvents:
               typographyProgress >= 0.91 &&
@@ -174,8 +174,9 @@ function HomePage() {
           }}
         >
           <FluidTypography
-            text={FINAL_TEXT}
-          />
+  text={FINAL_TEXT}
+  zoomScale={zoomScale}
+/>
         </div>
 
         {/* SCENE 04 — IVORY TRANSITION */}
@@ -230,24 +231,7 @@ function HomePage() {
           </div>
         </div>
 
-        {/* 현재 장면 번호 */}
-
-        <div
-          className="home-scene-number"
-          style={{
-            opacity: uiOpacity,
-          }}
-        >
-          {typographyProgress < 0.17
-            ? "01"
-            : typographyProgress < 0.5
-            ? "02"
-            : typographyProgress < 0.85
-            ? "03"
-            : "04"}
-
-          <span> / 04</span>
-        </div>
+        
 
         {/* SCENE 05 — ABOUT INTRO */}
 

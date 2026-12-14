@@ -227,22 +227,35 @@ function AboutInformation({ onEnterWork }) {
 
 </div>
 
-      {/* 04. RESUME */}
+      {/* 04. DOWNLOAD */}
 
-      <div className="about-info-line" />
+<div className="about-info-line" />
 
-      <div className="about-resume-area">
+<div className="about-resume-area">
 
-        <a
-          className="about-resume-button"
-         href={`${import.meta.env.BASE_URL}documents/resume.pdf`}
-download="225160005_김정현_이력서.pdf"
-        >
-          Download Résumé
-          <span>↓</span>
-        </a>
+  {/* 이력서 다운로드 */}
 
-      </div>
+  <a
+    className="about-resume-button"
+    href={`${import.meta.env.BASE_URL}documents/resume.pdf`}
+    download="225160005_김정현_이력서.pdf"
+  >
+    Download Résumé
+    <span>↓</span>
+  </a>
+
+  {/* 포트폴리오 다운로드 */}
+
+  <a
+    className="about-resume-button"
+    href={`${import.meta.env.BASE_URL}documents/portfolio.pdf`}
+    download="김정현_포트폴리오.pdf"
+  >
+    Download Portfolio
+    <span>↓</span>
+  </a>
+
+</div>
 
     </section>
   );

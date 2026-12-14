@@ -40,7 +40,9 @@ function ProfileReconstruction({ src }) {
     imageCanvas.width = 120;
     imageCanvas.height = 160;
 
-    const ctx = imageCanvas.getContext("2d");
+    const ctx = imageCanvas.getContext("2d", {
+  willReadFrequently: true,
+})
 
     const drawPlaceholder = () => {
       ctx.fillStyle = "#dedede";

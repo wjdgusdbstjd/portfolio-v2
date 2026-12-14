@@ -52,8 +52,9 @@
   padding: clamp(18px, 2vw, 36px) 3vw;
 
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+align-items: center;
+justify-content: flex-start;
+gap: 48px;
 
   box-sizing: border-box;
 
@@ -119,4 +120,11 @@
 
   font-size: clamp(14px, 1.2vw, 24px);
   font-weight: 400;
+}
+
+
+@media (max-width: 768px) {
+  .project-cover-header {
+    gap: 24px;
+  }
 }

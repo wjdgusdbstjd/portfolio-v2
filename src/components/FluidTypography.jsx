@@ -15,8 +15,14 @@ const DEFAULT_TEXT = ["KIM", "JUNGHYUN"];
 
 function FluidTypography({
   text = DEFAULT_TEXT,
+  zoomScale = 1,
 }) {
   const containerRef = useRef(null);
+  const zoomRef = useRef(zoomScale);
+
+  useEffect(() => {
+    zoomRef.current = zoomScale;
+  }, [zoomScale]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -49,7 +55,7 @@ function FluidTypography({
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
 
-    const texture = new THREE.CanvasTexture(canvas);
+    let texture = new THREE.CanvasTexture(canvas);
 
     // 03. 마우스 및 움직임 데이터
 
@@ -91,40 +97,84 @@ function FluidTypography({
 
     // 05. 타이포그래피 그리기
 
-    const drawText = () => {
-      const width = container.clientWidth;
-      const height = container.clientHeight;
+    let lastZoomScale = 1;
 
-      if (!width || !height) return;
+const paintTypography = () => {
+  const width = container.clientWidth;
+  const height = container.clientHeight;
 
-      const dpr = Math.min(
-        window.devicePixelRatio,
-        2
-      );
+  if (!width || !height) return;
 
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+  const dpr = Math.min(
+    window.devicePixelRatio,
+    2
+  );
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const scale = zoomRef.current;
 
-      ctx.fillStyle = "#111111";
-      ctx.fillRect(0, 0, width, height);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // 공통 타이포그래피 디자인 적용
+  ctx.fillStyle = "#111111";
+  ctx.fillRect(0, 0, width, height);
 
-      drawTypography(
-        ctx,
-        width,
-        height,
-        text
-      );
+  // 기존 확대 중심 위치 유지
+  const originX = width * 0.87;
+  const originY = height * 0.55;
 
-      texture.needsUpdate = true;
+  ctx.save();
 
-      uniforms.uAspect.value = width / height;
+  ctx.translate(originX, originY);
+  ctx.scale(scale, scale);
+  ctx.translate(-originX, -originY);
 
-      renderer.setSize(width, height);
-    };
+  drawTypography(
+    ctx,
+    width,
+    height,
+    text
+  );
+
+  ctx.restore();
+
+  texture.needsUpdate = true;
+
+  lastZoomScale = scale;
+};
+
+const drawText = () => {
+  const width = container.clientWidth;
+  const height = container.clientHeight;
+
+  if (!width || !height) return;
+
+  const dpr = Math.min(
+    window.devicePixelRatio,
+    2
+  );
+
+  const nextWidth = Math.round(width * dpr);
+  const nextHeight = Math.round(height * dpr);
+
+  if (
+    canvas.width !== nextWidth ||
+    canvas.height !== nextHeight
+  ) {
+    texture.dispose();
+
+    canvas.width = nextWidth;
+    canvas.height = nextHeight;
+
+    texture = new THREE.CanvasTexture(canvas);
+
+    uniforms.uTexture.value = texture;
+  }
+
+  uniforms.uAspect.value = width / height;
+
+  renderer.setSize(width, height);
+
+  paintTypography();
+};
 
     drawText();
 
@@ -216,7 +266,15 @@ function FluidTypography({
 
       uniforms.uStrength.value = strength;
 
-      renderer.render(scene, camera);
+      if (lastZoomScale !== zoomRef.current) {
+  paintTypography();
+}
+
+if (zoomRef.current > 1) {
+  uniforms.uStrength.value = 0;
+}
+
+renderer.render(scene, camera);
     };
 
     animate();
